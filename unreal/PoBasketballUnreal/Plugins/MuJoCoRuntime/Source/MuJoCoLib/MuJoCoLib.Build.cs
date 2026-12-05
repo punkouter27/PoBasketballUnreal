@@ -18,5 +18,11 @@ public class MuJoCoLib : ModuleRules
 			RuntimeDependencies.Add("$(BinaryOutputDir)/mujoco.dll", Path.Combine(ThirdParty, "bin", "mujoco.dll"));
 			PublicDefinitions.Add("MUJOCO_DLL_DIR=\"" + Path.Combine(ThirdParty, "bin").Replace("\\", "/") + "\"");
 		}
+		else if (Target.Platform == UnrealTargetPlatform.Android)
+		{
+			// libmujoco.so (MuJoCo 4.1.0, arm64-v8a, 16 KB pages) is linked directly and copied into the APK by the UPL.
+			PublicAdditionalLibraries.Add(Path.Combine(ThirdParty, "lib", "Android", "arm64-v8a", "libmujoco.so"));
+			AdditionalPropertiesForReceipt.Add("AndroidPlugin", Path.Combine(ModuleDirectory, "MuJoCoLib_UPL.xml"));
+		}
 	}
 }

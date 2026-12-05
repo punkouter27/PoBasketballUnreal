@@ -14,7 +14,7 @@
 			"Name": "MuJoCoRuntime",
 			"Type": "Runtime",
 			"LoadingPhase": "PreDefault",
-			"PlatformAllowList": [ "Win64" ]
+			"PlatformAllowList": [ "Win64", "Android" ]
 		}
 	]
 }

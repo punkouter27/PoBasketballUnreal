@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Packages libmujoco.so into the APK next to libUnreal.so. -->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<resourceCopies>
+		<copyFile src="$S(PluginDir)/../../ThirdParty/mujoco/lib/Android/arm64-v8a/libmujoco.so" dst="$S(BuildDir)/libs/arm64-v8a/libmujoco.so" />
+	</resourceCopies>
+</root>
