@@ -8,9 +8,9 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping, Sequence
 
-CREATURE = 'unitree_r1_a5'
+CREATURE = "unitree_r1_a5"
 CONTRACT_VERSION = 3
-MUJOCO_VERSION = '4.1.0'
+MUJOCO_VERSION = "4.1.0"
 TIMESTEP = 0.005
 DECIMATION = 4
 CONTROL_DT = 0.02
@@ -23,23 +23,294 @@ MORPHOLOGY_DESC: tuple[float, ...] = (0.58, 0.7332, 0.67777, 0.20036, 0.5313, 0.
 ACTION_CLIP_LO = -5.0
 ACTION_CLIP_HI = 5.0
 
-INTERFACE_SHA256 = 'baa53c0e2ab34bc8bf5b02ed6d4b7a068ecd28f399c12f9bf98358c23c0f5c6b'
-MORPHOLOGY_SHA256 = 'b49bb36630232e25eebfd43e76bfb3f81b9d738fbd7f0bc7e48e4eb105a13ca3'
-PHYSICS_SHA256 = '04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e'
-INTERFACE_SHA256_16 = 'baa53c0e2ab34bc8'
+INTERFACE_SHA256 = "baa53c0e2ab34bc8bf5b02ed6d4b7a068ecd28f399c12f9bf98358c23c0f5c6b"
+MORPHOLOGY_SHA256 = "b49bb36630232e25eebfd43e76bfb3f81b9d738fbd7f0bc7e48e4eb105a13ca3"
+PHYSICS_SHA256 = "04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e"
+INTERFACE_SHA256_16 = "baa53c0e2ab34bc8"
 
-CANONICAL_ROLES: tuple[str, ...] = ('hip_pitch_l', 'hip_roll_l', 'hip_yaw_l', 'knee_l', 'ankle_pitch_l', 'ankle_roll_l', 'toe_l', 'hip_pitch_r', 'hip_roll_r', 'hip_yaw_r', 'knee_r', 'ankle_pitch_r', 'ankle_roll_r', 'toe_r', 'waist_roll', 'waist_yaw', 'shoulder_pitch_l', 'shoulder_roll_l', 'shoulder_yaw_l', 'elbow_l', 'wrist_l', 'shoulder_pitch_r', 'shoulder_roll_r', 'shoulder_yaw_r', 'elbow_r', 'wrist_r', 'head_pitch', 'head_yaw')
+CANONICAL_ROLES: tuple[str, ...] = (
+    "hip_pitch_l",
+    "hip_roll_l",
+    "hip_yaw_l",
+    "knee_l",
+    "ankle_pitch_l",
+    "ankle_roll_l",
+    "toe_l",
+    "hip_pitch_r",
+    "hip_roll_r",
+    "hip_yaw_r",
+    "knee_r",
+    "ankle_pitch_r",
+    "ankle_roll_r",
+    "toe_r",
+    "waist_roll",
+    "waist_yaw",
+    "shoulder_pitch_l",
+    "shoulder_roll_l",
+    "shoulder_yaw_l",
+    "elbow_l",
+    "wrist_l",
+    "shoulder_pitch_r",
+    "shoulder_roll_r",
+    "shoulder_yaw_r",
+    "elbow_r",
+    "wrist_r",
+    "head_pitch",
+    "head_yaw",
+)
 ROLE_MASK: tuple[int, ...] = (1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
-ROLE_JOINT_NAMES: tuple[str, ...] = ('left_hip_pitch_joint', 'left_hip_roll_joint', 'left_hip_yaw_joint', 'left_knee_joint', 'left_ankle_pitch_joint', 'left_ankle_roll_joint', '', 'right_hip_pitch_joint', 'right_hip_roll_joint', 'right_hip_yaw_joint', 'right_knee_joint', 'right_ankle_pitch_joint', 'right_ankle_roll_joint', '', 'waist_roll_joint', 'waist_yaw_joint', 'left_shoulder_pitch_joint', 'left_shoulder_roll_joint', 'left_shoulder_yaw_joint', 'left_elbow_joint', 'left_wrist_roll_joint', 'right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'head_pitch_joint', 'head_yaw_joint')
-ROLE_DEFAULTS: tuple[float, ...] = (-0.1, 0.0, 0.0, 0.3, -0.2, 0.0, 0.0, -0.1, 0.0, 0.0, 0.3, -0.2, 0.0, 0.0, 0.0, 0.0, 0.35, 0.18, 0.0, 0.87, 0.0, 0.35, -0.18, 0.0, 0.87, 0.0, 0.0, 0.0)
-ROLE_ACTION_SCALE: tuple[float, ...] = (0.15, 0.15, 0.15, 0.15, 0.3125, 0.3125, 0.25, 0.15, 0.15, 0.15, 0.15, 0.3125, 0.3125, 0.25, 0.15, 0.15, 0.375, 0.375, 0.4125, 0.4125, 0.4125, 0.375, 0.375, 0.4125, 0.4125, 0.4125, 0.3, 0.25)
-ROLE_KP: tuple[float, ...] = (100.0, 100.0, 100.0, 100.0, 40.0, 40.0, 0.0, 100.0, 100.0, 100.0, 100.0, 40.0, 40.0, 0.0, 100.0, 100.0, 40.0, 40.0, 20.0, 20.0, 20.0, 40.0, 40.0, 20.0, 20.0, 20.0, 50.0, 10.0)
-ROLE_KD: tuple[float, ...] = (2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 2.0, 2.0, 2.0, 2.0, 1.0, 1.0, 1.0, 2.0, 2.0, 1.0, 1.0, 1.0, 2.0, 0.1)
-ROLE_SOFT_LO: tuple[float, ...] = (-2.6581335, -0.9075735000000001, -2.46618, -0.04450584999999996, -0.800229, -0.23562, -3.14159265, -2.6581335, -1.6057035000000002, -2.46618, -0.04450299999999996, -0.800229, -0.2356191, -3.14159265, -0.47124, -2.3562, -2.8798, -0.09162550000000014, -1.72791, -0.8175979999999998, -1.72791, -2.8798, -2.3432255, -1.72791, -0.8175979999999998, -1.72791, -0.565488, -1.80639)
-ROLE_SOFT_HI: tuple[float, ...] = (2.2741635000000002, 1.6057035000000002, 2.46618, 2.2959828500000006, 0.503529, 0.23562, 3.14159265, 2.2741635000000002, 0.9075735000000001, 2.46618, 2.2959830000000006, 0.503529, 0.2356191, 3.14159265, 0.47124, 2.3562, 1.8325999999999998, 2.3431355000000003, 1.72791, 2.027158, 1.72791, 1.8325999999999998, 0.09153549999999999, 1.72791, 2.027158, 1.72791, 0.565488, 1.80639)
-ROLE_MOTOR_SLOTS: tuple[int, ...] = (0, 1, 2, 3, 4, 5, -1, 6, 7, 8, 9, 10, 11, -1, 12, 13, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30)
+ROLE_JOINT_NAMES: tuple[str, ...] = (
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "",
+    "waist_roll_joint",
+    "waist_yaw_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "head_pitch_joint",
+    "head_yaw_joint",
+)
+ROLE_DEFAULTS: tuple[float, ...] = (
+    -0.1,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.0,
+    0.0,
+    -0.1,
+    0.0,
+    0.0,
+    0.3,
+    -0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.35,
+    0.18,
+    0.0,
+    0.87,
+    0.0,
+    0.35,
+    -0.18,
+    0.0,
+    0.87,
+    0.0,
+    0.0,
+    0.0,
+)
+ROLE_ACTION_SCALE: tuple[float, ...] = (
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.3125,
+    0.3125,
+    0.25,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.3125,
+    0.3125,
+    0.25,
+    0.15,
+    0.15,
+    0.375,
+    0.375,
+    0.4125,
+    0.4125,
+    0.4125,
+    0.375,
+    0.375,
+    0.4125,
+    0.4125,
+    0.4125,
+    0.3,
+    0.25,
+)
+ROLE_KP: tuple[float, ...] = (
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    40.0,
+    40.0,
+    0.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    40.0,
+    40.0,
+    0.0,
+    100.0,
+    100.0,
+    40.0,
+    40.0,
+    20.0,
+    20.0,
+    20.0,
+    40.0,
+    40.0,
+    20.0,
+    20.0,
+    20.0,
+    50.0,
+    10.0,
+)
+ROLE_KD: tuple[float, ...] = (
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    0.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    0.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    2.0,
+    0.1,
+)
+ROLE_SOFT_LO: tuple[float, ...] = (
+    -2.6581335,
+    -0.9075735000000001,
+    -2.46618,
+    -0.04450584999999996,
+    -0.800229,
+    -0.23562,
+    -3.14159265,
+    -2.6581335,
+    -1.6057035000000002,
+    -2.46618,
+    -0.04450299999999996,
+    -0.800229,
+    -0.2356191,
+    -3.14159265,
+    -0.47124,
+    -2.3562,
+    -2.8798,
+    -0.09162550000000014,
+    -1.72791,
+    -0.8175979999999998,
+    -1.72791,
+    -2.8798,
+    -2.3432255,
+    -1.72791,
+    -0.8175979999999998,
+    -1.72791,
+    -0.565488,
+    -1.80639,
+)
+ROLE_SOFT_HI: tuple[float, ...] = (
+    2.2741635000000002,
+    1.6057035000000002,
+    2.46618,
+    2.2959828500000006,
+    0.503529,
+    0.23562,
+    3.14159265,
+    2.2741635000000002,
+    0.9075735000000001,
+    2.46618,
+    2.2959830000000006,
+    0.503529,
+    0.2356191,
+    3.14159265,
+    0.47124,
+    2.3562,
+    1.8325999999999998,
+    2.3431355000000003,
+    1.72791,
+    2.027158,
+    1.72791,
+    1.8325999999999998,
+    0.09153549999999999,
+    1.72791,
+    2.027158,
+    1.72791,
+    0.565488,
+    1.80639,
+)
+ROLE_MOTOR_SLOTS: tuple[int, ...] = (
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    -1,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    -1,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    30,
+)
 
-SLOTS: dict[str, tuple[int, int, float]] = {'joint_pos_rel': (0, 28, 1.0), 'joint_vel': (28, 28, 0.1), 'prev_action': (56, 28, 1.0), 'base_ang_vel': (84, 3, 0.25), 'projected_gravity': (87, 3, 1.0), 'velocity_commands': (90, 3, 1.0), 'gait_phase': (93, 2, 1.0), 'role_mask': (95, 28, 1.0), 'morphology_desc': (123, 8, 1.0)}
+SLOTS: dict[str, tuple[int, int, float]] = {
+    "joint_pos_rel": (0, 28, 1.0),
+    "joint_vel": (28, 28, 0.1),
+    "prev_action": (56, 28, 1.0),
+    "base_ang_vel": (84, 3, 0.25),
+    "projected_gravity": (87, 3, 1.0),
+    "velocity_commands": (90, 3, 1.0),
+    "gait_phase": (93, 2, 1.0),
+    "role_mask": (95, 28, 1.0),
+    "morphology_desc": (123, 8, 1.0),
+}
 
 
 def projected_gravity(quat: Sequence[float]) -> tuple[float, float, float]:
@@ -146,9 +417,7 @@ def verify_sidecar(sidecar: Mapping[str, object], *, require_portable: bool = Fa
             f"morphology_sha256 mismatch: sidecar={sidecar.get('morphology_sha256')} contract={MORPHOLOGY_SHA256}"
         )
     if sidecar.get("physics_sha256") != PHYSICS_SHA256:
-        problems.append(
-            f"physics_sha256 mismatch: sidecar={sidecar.get('physics_sha256')} contract={PHYSICS_SHA256}"
-        )
+        problems.append(f"physics_sha256 mismatch: sidecar={sidecar.get('physics_sha256')} contract={PHYSICS_SHA256}")
     if require_portable and sidecar.get("portable") is not True:
         problems.append("policy is not marked portable (R41)")
     return problems
