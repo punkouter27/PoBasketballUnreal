@@ -1,7 +1,7 @@
 {
   "repo": "PoBasketballUnreal",
-  "brains_dir": "data/models",
-  "no_index": "PoBasketballUnreal loads data/models/ by path",
+  "brains_dir": "unite/brains",
+  "no_index": "PoBasketballUnreal loads unite/brains/ by path",
   "runtime_lang": "py",
   "out_dir": "sim/unite"
 }
