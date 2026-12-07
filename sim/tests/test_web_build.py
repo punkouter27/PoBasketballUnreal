@@ -1,5 +1,6 @@
-"""web/build.py: one version stamp on both pages, and every response stamped with the commit it was built from
-(X-Commit, compared by the workflow and by /diag); the policies the page runs; the demo-mode timer (web/idle.js)."""
+"""web/build.py: one version stamp on both pages, every response stamped with the commit it was built from
+(X-Commit, compared by the workflow and by /diag), UNITE v3 brain manifests (without copying .onnx into web/dist),
+and the demo-mode timer (web/idle.js)."""
 
 import json
 import os
@@ -32,15 +33,21 @@ def test_build_stamps_version_and_commit():
     index = (DIST / "index.html").read_text(encoding="utf-8")
     ver = next(line for line in out.stdout.splitlines() if line.startswith("version v")).split()[-1]
     assert index.count(ver) == 1 and "{{" not in index and "{{" not in diag
-    # every policy replay ships its ONNX policy and the recorded obs/action the page feeds it
+
     replays = json.loads((DIST / "data" / "replays.json").read_text(encoding="utf-8"))
-    with_policy = [rp for rp in replays if rp["policy"]]
-    assert with_policy, "no replay carries its policy"
-    for rp in with_policy:
-        assert (DIST / rp["policy"]).is_file()
+    assert replays, "no replays baked into web/dist/data/replays.json"
+    for rp in replays:
         data = json.loads((DIST / "data" / f"{rp['name']}.json").read_text(encoding="utf-8"))
-        assert len(data["obs"]) == len(data["action"]) == rp["frames"]
-        assert len(data["obs"][0]) == 125 and len(data["action"][0]) == 29
+        assert len(data["frames"]) == rp["frames"]
+
+    brains = json.loads((DIST / "data" / "brains.json").read_text(encoding="utf-8"))
+    assert {"r1_stand_v5_portable", "r1_walk_v12_portable"} <= set(brains)
+    for meta in brains.values():
+        assert meta["contract_version"] == 3 and meta["portable"] is True
+        assert meta["n_obs"] == 131 and meta["n_action"] == 28
+
+    # web/dist must never hold copied .onnx files outside unite/brains/
+    assert not list(DIST.rglob("*.onnx")), "web/dist must not contain copied .onnx binaries"
 
 
 def test_demo_timer_ignores_long_frames():

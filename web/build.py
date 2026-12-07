@@ -1,14 +1,11 @@
 """Bundle the web replay viewer for static hosting:  python web/build.py  ->  web/dist/
 
-The viewer plays the golden replays (shared/golden/replay_*.json, written by sim/tools/replay_recorder.py) in a
-browser. No physics runs in the page: this script loads sim/assets/scene.xml in CPU MuJoCo, runs forward
-kinematics on every recorded qpos, and writes
+The viewer plays the golden replays (shared/golden/replay_*.json) in a browser. No physics runs in the page:
+this script loads sim/assets/scene.xml in CPU MuJoCo, runs forward kinematics on every recorded qpos, and writes
   dist/data/model.json      every visible geom (body, type, size, local pose, colour)
   dist/data/replays.json    the list of replays (name, level, mode, frame count, frame time)
-  dist/data/<name>.json     per frame: position + quaternion of every body that carries a geom; for policy
-                            replays also the recorded policy input (obs) and output (action) of every control step
-  dist/policies/<p>.onnx    the policy that recorded each replay (shared/policies): the page runs it in the browser
-                            (onnxruntime-web) on the recorded obs and compares with the recorded action
+  dist/data/<name>.json     per frame: position + quaternion of every body that carries a geom
+  dist/data/brains.json     manifests of the verified UNITE v3 portable brains in unite/brains/
 Needs only `mujoco` and `numpy` (CI installs mujoco==4.1.0, the version in sim/uv.lock).
 """
 
@@ -29,9 +26,7 @@ ROOT = WEB.parent
 DIST = WEB / "dist"
 ASSETS = ROOT / "sim" / "assets"
 GOLDEN = ROOT / "shared" / "golden"
-POLICIES = ROOT / "shared" / "policies"
-# replay name -> policy name where they differ (replay_l0.json was recorded with l0_stand.onnx, sim/tools/replay_recorder.py)
-POLICY_OF = {"l0": "l0_stand"}
+UNITE_BRAINS = ROOT / "unite" / "brains"
 
 TYPES = {
     mujoco.mjtGeom.mjGEOM_PLANE: "plane",
@@ -80,6 +75,35 @@ def build_commit() -> str:
         return ""
 
 
+def collect_unite_brains() -> dict[str, dict]:
+    """Read the verified 4-file UNITE v3 brain packages in unite/brains/ without copying ONNX binaries to web/dist."""
+    if not UNITE_BRAINS.is_dir():
+        raise SystemExit(f"missing UNITE brains directory: {UNITE_BRAINS}")
+    brains: dict[str, dict] = {}
+    for pkg in sorted(p for p in UNITE_BRAINS.iterdir() if p.is_dir()):
+        required = ("policy.onnx", "policy.json", "policy.training.json", "train_log.csv")
+        missing = [f for f in required if not (pkg / f).is_file()]
+        if missing:
+            raise SystemExit(f"unite/brains/{pkg.name}: missing {', '.join(missing)}")
+        sc = json.loads((pkg / "policy.json").read_text(encoding="utf-8"))
+        if int(sc.get("contract_version") or 0) != 3 or not sc.get("portable"):
+            raise SystemExit(f"unite/brains/{pkg.name}: not a portable UNITE v3 brain")
+        brains[pkg.name] = {
+            "creature": sc["creature"],
+            "skill": sc.get("skill", ""),
+            "tier": sc.get("tier", ""),
+            "contract_version": int(sc["contract_version"]),
+            "n_obs": int(sc["n_obs"]),
+            "n_action": int(sc["n_action"]),
+            "interface_sha256_16": sc["interface_sha256_16"],
+            "policy_sha256": sc["policy_sha256"],
+            "portable": bool(sc["portable"]),
+        }
+    if not brains:
+        raise SystemExit(f"no UNITE v3 brain packages in {UNITE_BRAINS}")
+    return brains
+
+
 def check_diag_config() -> None:
     """Every local /diag check must point at a file in dist; every CDN check must match the page's import map."""
     cfg = json.loads((WEB / "diag_checks.json").read_text(encoding="utf-8"))
@@ -117,7 +141,7 @@ def main() -> None:
         m = model(xml)
         qpos = np.asarray(rep["qpos"], dtype=np.float64)
         if qpos.ndim != 2 or qpos.shape[1] != m.nq:
-            # recorded against an older body: skip it (re-record with sim/tools/replay_recorder.py)
+            # recorded against an older body: skip it
             print(f"::warning::{path.name} skipped: qpos is {qpos.shape}, current {xml} has nq={m.nq}")
             continue
         d = mujoco.MjData(m)
@@ -131,16 +155,6 @@ def main() -> None:
             frames.append(r(np.hstack([d.xpos[bodies], d.xquat[bodies]])))
         name = path.stem.removeprefix("replay_")
         data = {"bodies": bodies, "frames": frames}
-        policy = POLICIES / f"{POLICY_OF.get(name, name)}.onnx"
-        if rep.get("mode") == "policy" and rep.get("obs") and policy.is_file():
-            if len(rep["obs"]) != len(frames) or len(rep["action"]) != len(frames):
-                raise SystemExit(f"{path.name}: obs/action length differs from qpos")
-            data["obs"] = [r(o, 6) for o in rep["obs"]]
-            data["action"] = [r(a, 6) for a in rep["action"]]
-            (DIST / "policies").mkdir(exist_ok=True)
-            shutil.copy2(policy, DIST / "policies" / policy.name)
-        else:
-            policy = None
         (DIST / "data" / f"{name}.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
         replays.append(
             {
@@ -150,13 +164,16 @@ def main() -> None:
                 "mode": rep.get("mode", ""),
                 "frames": len(frames),
                 "frameTime": float(rep["dt"]) * int(rep.get("substeps", 1)),
-                "policy": f"policies/{policy.name}" if policy else None,
+                "policy": None,
             }
         )
-        print(f"{name}: {len(frames)} frames, {len(bodies)} bodies, policy {policy.name if policy else '-'}")
+        print(f"{name}: {len(frames)} frames, {len(bodies)} bodies")
 
     if not replays:
         raise SystemExit(f"no replay_*.json in {GOLDEN}")
+
+    brains = collect_unite_brains()
+    (DIST / "data" / "brains.json").write_text(json.dumps(brains, indent=2) + "\n", encoding="utf-8")
 
     scenes = {}
     for xml, m in models.items():
@@ -195,6 +212,7 @@ def main() -> None:
     swa.setdefault("globalHeaders", {})["X-Commit"] = commit
     (DIST / "staticwebapp.config.json").write_text(json.dumps(swa, indent=2) + "\n", encoding="utf-8")
     check_diag_config()
+    print(f"brains {', '.join(brains)}")
     print(f"version v{ver}")
     print(f"commit {commit}")
     print(f"built {DIST}")

@@ -1,186 +1,34 @@
 {
-  "_comment": "Grandfathered legacy policies and UNITE v3 brains (RULES.md R22, R23). Legacy 125/29 and 119/27 policies stay runnable for the streetball_humanoid showcase and are never promoted or reused as UNITE brains.",
-  "schema_version": 1,
+  "_comment": "UNITE v3 portable brains shipped in PoBasketballUnreal (RULES.md R10, R14, R22, R23, R39, R52). Authored exclusively in PoPunkouterSoftware and fetched unchanged into unite/brains/ via brains.py fetch.",
+  "schema_version": 2,
   "policies": [
     {
-      "name": "dummy_policy",
-      "path": "shared/dummy_policy.onnx",
-      "tier": "dev",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; fallback zero-output testbed dummy"
-    },
-    {
-      "name": "balance",
-      "path": "shared/policies/balance.onnx",
+      "name": "r1_stand_v5_portable",
+      "path": "unite/brains/r1_stand_v5_portable/policy.onnx",
+      "creature": "unitree_r1_a5",
+      "skill": "stand",
       "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse (MuJoCo 4.0.0 streetball_humanoid l0_stand)"
+      "contract_version": 3,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "effa1edd71771c16d4608bc8ed1f90ccfa121035eccf0bc1e61986f3ff16c5cb",
+      "portable": true,
+      "status": "conforming"
     },
     {
-      "name": "balance_posture",
-      "path": "shared/policies/balance_posture.onnx",
+      "name": "r1_walk_v12_portable",
+      "path": "unite/brains/r1_walk_v12_portable/policy.onnx",
+      "creature": "unitree_r1_a5",
+      "skill": "walk",
       "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse (MuJoCo 4.0.0 streetball_humanoid)"
-    },
-    {
-      "name": "balance_preview",
-      "path": "shared/policies/balance_preview.onnx",
-      "tier": "dev",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "balance_v1w",
-      "path": "shared/policies/balance_v1w.onnx",
-      "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "dribble",
-      "path": "shared/policies/dribble.onnx",
-      "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse (MuJoCo 4.0.0 right-hand stationary dribble)"
-    },
-    {
-      "name": "dribble_anchor_init",
-      "path": "shared/policies/dribble_anchor_init.onnx",
-      "tier": "dev",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "dribble_drift250",
-      "path": "shared/policies/dribble_drift250.onnx",
-      "tier": "dev",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "l0_stand",
-      "path": "shared/policies/l0_stand.onnx",
-      "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "l3b_scramble",
-      "path": "shared/policies/l3b_scramble.onnx",
-      "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "locomotion",
-      "path": "shared/policies/locomotion.onnx",
-      "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "scramble",
-      "path": "shared/policies/scramble.onnx",
-      "tier": "release",
-      "n_obs": 125,
-      "n_action": 29,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; do not reuse"
-    },
-    {
-      "name": "v1_balance",
-      "path": "shared/policies_v1_27dof/balance.onnx",
-      "tier": "legacy",
-      "n_obs": 119,
-      "n_action": 27,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; archived 27-DoF v1 policy"
-    },
-    {
-      "name": "v1_l0_stand",
-      "path": "shared/policies_v1_27dof/l0_stand.onnx",
-      "tier": "legacy",
-      "n_obs": 119,
-      "n_action": 27,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; archived 27-DoF v1 policy"
-    },
-    {
-      "name": "v1_locomotion",
-      "path": "shared/policies_v1_27dof/locomotion.onnx",
-      "tier": "legacy",
-      "n_obs": 119,
-      "n_action": 27,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; archived 27-DoF v1 policy"
-    },
-    {
-      "name": "v1_locomotion_amp",
-      "path": "shared/policies_v1_27dof/locomotion_amp.onnx",
-      "tier": "legacy",
-      "n_obs": 119,
-      "n_action": 27,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; archived 27-DoF v1 policy"
-    },
-    {
-      "name": "v1_locomotion_ppo",
-      "path": "shared/policies_v1_27dof/locomotion_ppo.onnx",
-      "tier": "legacy",
-      "n_obs": 119,
-      "n_action": 27,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; archived 27-DoF v1 policy"
-    },
-    {
-      "name": "v1_scramble",
-      "path": "shared/policies_v1_27dof/scramble.onnx",
-      "tier": "legacy",
-      "n_obs": 119,
-      "n_action": 27,
-      "interface_sha256_16": null,
-      "status": "legacy",
-      "note": "not cross-compatible; archived 27-DoF v1 policy"
+      "contract_version": 3,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "fc0157c672e545768b50109ca119f835e4b824293f40a4e0f493f3de6f0b164a",
+      "portable": true,
+      "status": "conforming"
     }
   ]
 }

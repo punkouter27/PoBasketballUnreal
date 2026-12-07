@@ -155,7 +155,7 @@ function updateOverlay() {
   const avg = latency.length ? latency.reduce((x, y) => x + y, 0) / latency.length : null;
   $("ov-fps").textContent = fps.toFixed(0);
   $("ov-reward").textContent = "n/a: replays record no reward";
-  $("ov-latency").textContent = !rep?.policy ? "no policy (random actions)"
+  $("ov-latency").textContent = !rep?.policy ? "recorded rollout (no in-browser policy)"
     : policyError ? `error: ${policyError}` : avg == null ? "loading…" : `${avg.toFixed(2)} ms (avg of ${latency.length})`;
   $("ov-check").textContent = lastDiff == null || !rep?.policy ? "—" : lastDiff.toExponential(1);
   $("ov-stage").textContent = `${rep?.level || "—"} · ${rep?.mode || ""}`;
@@ -194,7 +194,8 @@ function demoStep(rawDt, dt) {
   dwell += dt;
   if (dwell >= DWELL_SECONDS) {
     dwell = 0;
-    const list = replays.filter((r) => r.policy);
+    const withPolicy = replays.filter((r) => r.policy);
+    const list = withPolicy.length ? withPolicy : replays;
     if (list.length) load(list[(list.indexOf(rep) + 1) % list.length].name);
   }
 }

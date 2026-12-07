@@ -19,6 +19,7 @@ extend-exclude = [
     ".venv*",
     "sim/.venv",
     "sim/runs",
+    "sim/unite/*.gen.py",
     "web/dist",
     "node_modules",
     # Unreal editor/Blender scripts run inside UE's / Blender's own Python and are owned by the Unreal project

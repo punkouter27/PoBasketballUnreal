@@ -19,5 +19,5 @@ namespace Streetball
 		return FPaths::ConvertRelativePathToFull(FPaths::Combine(
 			RepoRootDir(), TEXT("../PoPunkouterSoftware/docs/unite/creatures/unitree_r1_a5")));
 	}
-	FString UniteBrainDir() { return FPaths::Combine(SimDir(), TEXT("unite")); }
+	FString UniteBrainDir() { return FPaths::Combine(RepoRootDir(), TEXT("unite/brains")); }
 }

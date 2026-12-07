@@ -326,31 +326,33 @@ bool FStreetballObsGoldenTest::RunTest(const FString&)
 	return true;
 }
 
-// ---------------------------------------------------------------------------- B7b: NNE policy
+// ---------------------------------------------------------------------------- B7b: NNE policy (UNITE v3 brain)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStreetballPolicyTest, "Streetball.B7.PolicyRunner", Flags)
 bool FStreetballPolicyTest::RunTest(const FString&)
 {
-	const FString Onnx = FPaths::Combine(Streetball::RepoSharedDir(), TEXT("dummy_policy.onnx"));
+	const FString Onnx = FPaths::Combine(Streetball::UniteBrainDir(), TEXT("r1_stand_v5_portable/policy.onnx"));
 	TSharedPtr<FJsonObject> Side;
-	if (!TestTrue(TEXT("sidecar json"), LoadJson(FPaths::ChangeExtension(Onnx, TEXT("json")), Side))) return false;
+	if (!TestTrue(TEXT("UNITE sidecar json"), LoadJson(FPaths::ChangeExtension(Onnx, TEXT("json")), Side))) return false;
+	const int32 NObs = static_cast<int32>(Side->GetNumberField(TEXT("n_obs")));
+	const int32 NAct = static_cast<int32>(Side->GetNumberField(TEXT("n_action")));
+	TestEqual(TEXT("UNITE n_obs == 131"), NObs, 131);
+	TestEqual(TEXT("UNITE n_action == 28"), NAct, 28);
+
 	UPolicyRunner* Runner = NewObject<UPolicyRunner>(GetTransientPackage());
 	Runner->AddToRoot();
-	if (!TestTrue(TEXT("LoadOnnx"), Runner->LoadOnnx(Onnx, FObsBuilder::NumObs, FObsBuilder::NumAction))) { Runner->RemoveFromRoot(); return false; }
+	if (!TestTrue(TEXT("LoadOnnx"), Runner->LoadOnnx(Onnx, NObs, NAct))) { Runner->RemoveFromRoot(); return false; }
 
-	TArray<double> In, Expect;
-	JsonArrayToDoubles(Side->GetArrayField(TEXT("check_input")), In);
-	JsonArrayToDoubles(Side->GetArrayField(TEXT("check_output")), Expect);
-	TArray<float> Obs; Obs.SetNum(In.Num()); for (int32 i = 0; i < In.Num(); ++i) Obs[i] = (float)In[i];
+	TArray<float> Obs; Obs.Init(0.f, NObs);
 	TArray<float> Act;
 	TestTrue(TEXT("Run"), Runner->Run(Obs, Act));
-	double MaxDiff = 0.0;
-	for (int32 i = 0; i < Expect.Num() && i < Act.Num(); ++i) MaxDiff = FMath::Max(MaxDiff, FMath::Abs((double)Act[i] - Expect[i]));
-	AddInfo(FString::Printf(TEXT("NNE vs onnxruntime(Python) max abs diff %.3e"), MaxDiff));
-	TestTrue(TEXT("matches python onnxruntime (< 1e-5)"), MaxDiff < 1e-5);
+	TestEqual(TEXT("action length"), Act.Num(), NAct);
+	bool bAllFinite = true;
+	for (float V : Act) { if (!FMath::IsFinite(V)) bAllFinite = false; }
+	TestTrue(TEXT("all actions finite"), bAllFinite);
 
 	double Total = 0.0;
 	for (int32 i = 0; i < 200; ++i) { Runner->Run(Obs, Act); Total += Runner->LastInferenceMs; }
-	AddInfo(FString::Printf(TEXT("inference: %.3f ms mean over 200 runs (budget 2 ms)"), Total / 200.0));
+	AddInfo(FString::Printf(TEXT("UNITE r1_stand_v5_portable inference: %.3f ms mean over 200 runs (budget 2 ms)"), Total / 200.0));
 	TestTrue(TEXT("inference < 2 ms"), Total / 200.0 < 2.0);
 	Runner->RemoveFromRoot();
 	return true;

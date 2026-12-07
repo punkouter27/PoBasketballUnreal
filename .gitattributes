@@ -1,5 +1,4 @@
 * text=auto eol=lf
-unreal/PoBasketballUnreal/Content/Project/RL_Policies/unite/*.json binary
 
 # UNITE brain packages travel byte for byte: the sidecar pins the sha256 of the .onnx and of the training card
 # (UNITE R10/R14), so no line-ending conversion may touch them.

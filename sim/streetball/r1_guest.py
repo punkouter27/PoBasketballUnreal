@@ -1,6 +1,6 @@
 """A guest creature on this app's court: the Unitree R1 driven by an UNCHANGED portable UNITE brain.
 
-    uv run python -m streetball.r1_guest --policy ..\\..\\PoRobotTrain\\logs\\unite\\r1_stand_v1\\policy.onnx
+    uv run python -m streetball.r1_guest --policy ../unite/brains/r1_stand_v5_portable/policy.onnx
     ... --replay trace.npz   recompute obs + actions from another app's recorded sensor stream, compare to 1e-5
 
 What is this app's, and what is the brain's:

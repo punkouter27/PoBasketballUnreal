@@ -568,9 +568,9 @@ bool AUniteR1CourtWorld::Setup(UWorld* InWorld, const FString& StandBrainOverrid
 	// Verify and load UNITE stand + walk policies through FUnitePolicyGate (R14/R41/R46)
 	const FString LockPath = Streetball::ContractsLockPath();
 	const FString StandPath = StandBrainOverride.IsEmpty()
-		? FPaths::Combine(Streetball::UniteBrainDir(), TEXT("r1_stand.onnx")) : StandBrainOverride;
+		? FPaths::Combine(Streetball::UniteBrainDir(), TEXT("r1_stand_v5_portable/policy.onnx")) : StandBrainOverride;
 	const FString WalkPath = WalkBrainOverride.IsEmpty()
-		? FPaths::Combine(Streetball::UniteBrainDir(), TEXT("r1_walk.onnx")) : WalkBrainOverride;
+		? FPaths::Combine(Streetball::UniteBrainDir(), TEXT("r1_walk_v12_portable/policy.onnx")) : WalkBrainOverride;
 
 	auto TryLoadBrain = [&](const FString& Label, const FString& Path, TObjectPtr<UPolicyRunner>& OutRunner, FUnitePolicyInfo& OutInfo)
 	{

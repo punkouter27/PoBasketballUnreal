@@ -83,8 +83,10 @@
     async json(c) {
       const { body, ms } = await timed(c.url, 'json');
       if (c.expect && !(c.expect in body)) throw new Error(`${c.url} has no "${c.expect}"`);
-      const n = c.expect ? (body[c.expect].geoms || []).length : Object.keys(body).length;
-      return { ms, detail: c.expect ? `${n} geoms in ${c.expect}` : `${n} keys` };
+      if (c.expect && Array.isArray(body[c.expect]?.geoms)) {
+        return { ms, detail: `${body[c.expect].geoms.length} geoms in ${c.expect}` };
+      }
+      return { ms, detail: `${Object.keys(body).length} entries` };
     },
     async replays(c) {
       const list = await timed(c.url, 'json');

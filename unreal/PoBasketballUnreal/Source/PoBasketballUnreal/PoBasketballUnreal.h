@@ -18,5 +18,5 @@ namespace Streetball
 	POBASKETBALLUNREAL_API FString RepoRootDir();            // <repo> (parent of unreal/)
 	POBASKETBALLUNREAL_API FString ContractsLockPath();      // <repo>/contracts.lock.json
 	POBASKETBALLUNREAL_API FString UniteR1CreatureDir();     // <workspace>/PoPunkouterSoftware/docs/unite/creatures/unitree_r1_a5
-	POBASKETBALLUNREAL_API FString UniteBrainDir();          // <Project>/Content/Project/RL_Policies/unite
+	POBASKETBALLUNREAL_API FString UniteBrainDir();          // <repo>/unite/brains
 }

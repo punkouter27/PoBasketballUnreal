@@ -71,14 +71,18 @@ $done = [bool]($lines | Select-String '\[StreetballR1SelfTest\] done')
 $accepted = ($null -eq $refused) -and $loaded -and ($steps -gt 0) -and $done
 
 if ($accepted -and $Install) {
-    $destDir = Join-Path $ProjDir 'Content\Project\RL_Policies\unite'
+    $srcDir = Split-Path $BrainPath -Parent
+    $pkgName = Split-Path $srcDir -Leaf
+    if (-not $pkgName -or $pkgName -eq 'brains') { $pkgName = "r1_$Skill" }
+    $destDir = Join-Path $Root "unite\brains\$pkgName"
     New-Item -ItemType Directory -Force -Path $destDir | Out-Null
-    $baseName = "r1_$Skill"
-    Copy-Item $BrainPath (Join-Path $destDir "$baseName.onnx") -Force
+    Copy-Item $BrainPath (Join-Path $destDir 'policy.onnx') -Force
     $sc = [System.IO.Path]::ChangeExtension($BrainPath, '.json')
-    if (Test-Path $sc) { Copy-Item $sc (Join-Path $destDir "$baseName.json") -Force }
+    if (Test-Path $sc) { Copy-Item $sc (Join-Path $destDir 'policy.json') -Force }
     $card = [System.IO.Path]::ChangeExtension($BrainPath, '.training.json')
-    if (Test-Path $card) { Copy-Item $card (Join-Path $destDir "$baseName.training.json") -Force }
+    if (Test-Path $card) { Copy-Item $card (Join-Path $destDir 'policy.training.json') -Force }
+    $trainLog = Join-Path $srcDir 'train_log.csv'
+    if (Test-Path $trainLog) { Copy-Item $trainLog (Join-Path $destDir 'train_log.csv') -Force }
 }
 
 $verdict = [ordered]@{ app = 'PoBasketballUnreal'; accepted = $accepted; refused = $refused; loaded = $loaded; policy_steps = $steps; falls = $falls; selftest_done = $done; brain = $BrainPath; log = $Log }

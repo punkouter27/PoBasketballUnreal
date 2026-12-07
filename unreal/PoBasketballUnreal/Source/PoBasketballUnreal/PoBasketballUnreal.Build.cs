@@ -28,7 +28,7 @@ public class PoBasketballUnreal : ModuleRules
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {
-			"PhysicsCore", "LearningAgents", "LearningAgentsTraining", "Learning", "LearningTraining",
+			"PhysicsCore",
 			"NNERuntimeBasicCpu"
 		});
 
