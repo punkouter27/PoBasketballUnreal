@@ -16,8 +16,12 @@ namespace Streetball
 	FString ContractsLockPath() { return FPaths::Combine(RepoRootDir(), TEXT("contracts.lock.json")); }
 	FString UniteR1CreatureDir()
 	{
+		return UniteCreatureDir(TEXT("unitree_r1_a5"));
+	}
+	FString UniteCreatureDir(const FString& CreatureId)
+	{
 		return FPaths::ConvertRelativePathToFull(FPaths::Combine(
-			RepoRootDir(), TEXT("../PoPunkouterSoftware/docs/unite/creatures/unitree_r1_a5")));
+			RepoRootDir(), TEXT("../PoPunkouterSoftware/docs/unite/creatures"), CreatureId));
 	}
 	FString UniteBrainDir() { return FPaths::Combine(RepoRootDir(), TEXT("unite/brains")); }
 }

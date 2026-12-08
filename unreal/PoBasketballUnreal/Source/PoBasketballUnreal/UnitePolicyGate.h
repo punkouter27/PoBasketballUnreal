@@ -37,4 +37,14 @@ struct POBASKETBALLUNREAL_API FUnitePolicyGate
 	/** Verify and load into a UPolicyRunner on NNERuntimeORTCpu (R34). */
 	static bool Load(UObject* Outer, const FString& OnnxPath, const FString& LockPath, bool bAllowDev,
 	                 UPolicyRunner*& OutRunner, FUnitePolicyInfo& OutInfo, FString& OutError);
+
+	/** Contract-driven verification for any UNITE v3 creature locked in contracts.lock.json (R14, R17, R41, R46). */
+	static bool VerifyForCreature(const FString& CreatureId, const FString& OnnxPath, const FString& LockPath,
+	                              bool bAllowDev, FUnitePolicyInfo& OutInfo, int32& OutNObs, int32& OutNAction,
+	                              FString& OutError);
+
+	/** Contract-driven load for any locked UNITE v3 creature onto NNERuntimeORTCpu (R34). */
+	static bool LoadForCreature(UObject* Outer, const FString& CreatureId, const FString& OnnxPath,
+	                            const FString& LockPath, bool bAllowDev, UPolicyRunner*& OutRunner,
+	                            FUnitePolicyInfo& OutInfo, FString& OutError);
 };
