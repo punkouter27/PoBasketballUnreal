@@ -23,6 +23,24 @@
         "physics_sha256": "04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e",
         "interface_sha256_16": "baa53c0e2ab34bc8"
       }
+    },
+    {
+      "id": "folding_chair",
+      "contract_version": 3,
+      "path": "PoPunkouterSoftware/docs/unite/creatures/folding_chair/contract.json",
+      "n_obs": 55,
+      "n_action": 9,
+      "control_dt": 0.02,
+      "decimation": 4,
+      "timestep": 0.005,
+      "mujoco": "4.1.0",
+      "hardware": false,
+      "hashes": {
+        "interface_sha256": "e28cc06c1283cd25597e607bb7997c7dd91595b3500e59ec6f83bd9afc5bb589",
+        "morphology_sha256": "d93f48aea1d4f83bb478d0a5ada2a51231ca2c9598304192ace18c8fe8aae2e9",
+        "physics_sha256": "1a51633ee6bd284bc691eeeda78a7bc05bc889eacfd62ecac1d54b88fa81fa28",
+        "interface_sha256_16": "e28cc06c1283cd25"
+      }
     }
   ],
   "envelope": {

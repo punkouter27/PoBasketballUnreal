@@ -4,6 +4,7 @@
 #include "UniteSha256.h"
 #include "UnitePolicyGate.h"
 #include "UniteR1Court.h"
+#include "UnitePrimitiveCourt.h"
 #include "MuJoCoSim.h"
 #include "PolicyRunner.h"
 #include "Dom/JsonObject.h"
@@ -255,6 +256,56 @@ bool FUniteR1CourtRolloutTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("250 NNE policy steps ran"), Court->GetPolicySteps(), 250);
 		TestEqual(TEXT("0 falls in 5 s R1 court rollout"), Court->GetFallCount(), 0);
 	}
+
+	TestWorld->DestroyWorld(false);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUnitePrimitiveCourtWalkTest, "Streetball.Unite.PrimitiveCourtWalk",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUnitePrimitiveCourtWalkTest::RunTest(const FString& Parameters)
+{
+	const FString CreatureId = TEXT("folding_chair");
+	const FString BrainPath = FPaths::Combine(Streetball::UniteBrainDir(), TEXT("folding_chair_walk/policy.onnx"));
+	const FString CreatureXml = FPaths::Combine(Streetball::UniteCreatureDir(CreatureId), TEXT("creature.xml"));
+	if (!FPaths::FileExists(BrainPath) || !FPaths::FileExists(CreatureXml))
+	{
+		AddWarning(FString::Printf(
+			TEXT("folding_chair not deployed yet (%s / %s); run PoPunkouterSoftware/scripts/e2e-folding-chair.ps1"),
+			*BrainPath, *CreatureXml));
+		return true;
+	}
+
+	UWorld* TestWorld = UWorld::CreateWorld(EWorldType::Game, false, TEXT("UnitePrimitiveTestWorld"));
+	TestNotNull(TEXT("created test world"), TestWorld);
+	if (!TestWorld) return false;
+
+	AUnitePrimitiveCourtWorld* Court = TestWorld->SpawnActor<AUnitePrimitiveCourtWorld>();
+	TestNotNull(TEXT("spawned AUnitePrimitiveCourtWorld"), Court);
+	const bool bSetupOk = Court->Setup(TestWorld, CreatureId, BrainPath, /*bAllowDev=*/true, /*RandomSeed=*/42);
+	TestTrue(FString::Printf(TEXT("AUnitePrimitiveCourtWorld::Setup succeeded (%s)"), *Court->GetLastRefusal()), bSetupOk);
+	TestTrue(TEXT("ONNX policy loaded through FUnitePolicyGate on NNE CPU"), Court->IsPolicyLoaded());
+	TestTrue(TEXT("Chaos disabled on primitive geom actors (R33)"), Court->IsChaosDisabled());
+	TestTrue(FString::Printf(TEXT("Spawned folding chair primitive geoms (%d >= 4)"), Court->GetPrimitiveGeomCount()),
+		Court->GetPrimitiveGeomCount() >= 4);
+
+	// 6 s rollout (300 control steps at 50 Hz) with random forward walking bursts on the basketball court
+	for (int32 s = 0; s < 300; ++s)
+	{
+		Court->StepControl();
+		Court->UpdateVisuals(1.f);
+	}
+
+	TestEqual(TEXT("300 NNE CPU policy steps ran"), Court->GetPolicySteps(), 300);
+	TestTrue(
+		FString::Printf(TEXT("folding_chair walked forward on court: fwd=%.3f m, path=%.3f m"),
+			Court->GetForwardDistanceM(), Court->GetTotalPathM()),
+		Court->GetForwardDistanceM() > 0.20 || Court->GetTotalPathM() > 0.30);
+
+	UE_LOG(LogStreetball, Log,
+		TEXT("[PrimitiveCourtWalk] PASS creature=%s geoms=%d steps=%d fwd=%.3f m path=%.3f m falls=%d"),
+		*CreatureId, Court->GetPrimitiveGeomCount(), Court->GetPolicySteps(),
+		Court->GetForwardDistanceM(), Court->GetTotalPathM(), Court->GetFallCount());
 
 	TestWorld->DestroyWorld(false);
 	return true;

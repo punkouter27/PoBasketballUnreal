@@ -1,0 +1,35 @@
+{
+  "schema": "unite.ue5.pcg.v1",
+  "preset": "court",
+  "seed": 20261204,
+  "within_r37_rough_limit": true,
+  "bounds_m": {
+    "half_x": 8.0,
+    "half_y": 8.0,
+    "max_z": 0.01
+  },
+  "surface": {
+    "physical_material_friction": 1.15,
+    "compliant_softbody": false,
+    "solref": [
+      0.018,
+      1.0
+    ]
+  },
+  "lighting_profile": "court_megalights",
+  "pcg_nodes": [
+    {
+      "type": "SurfaceSampler",
+      "points_per_m2": 0.5,
+      "seed": 20261204
+    },
+    {
+      "type": "BoundsModifier",
+      "max_height_cm": 1.0
+    },
+    {
+      "type": "StaticMeshSpawner",
+      "tag": "UNITE_COURT"
+    }
+  ]
+}

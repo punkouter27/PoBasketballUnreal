@@ -1,0 +1,25 @@
+{
+  "schema": "unite.ue5.rendering.v1",
+  "creature": "folding_chair",
+  "kind": "free",
+  "lumen_lite": {
+    "r.DynamicGlobalIlluminationMethod": 1,
+    "r.Lumen.HardwareRayTracing": 0,
+    "r.Lumen.ScreenProbeGather.ScreenTraces": 1,
+    "r.Lumen.DiffuseIndirect.Allow": 1,
+    "r.Lumen.Reflections.Allow": 1
+  },
+  "megalights": {
+    "r.MegaLights.Enable": 1,
+    "r.MegaLights.MaxLightsPerPixel": 16,
+    "cast_dynamic_shadows": true,
+    "virtual_shadow_maps": true
+  },
+  "material_instance": {
+    "parent": "/Game/UNITE/Materials/M_UNITE_PBR_Base",
+    "roughness_scalar": 0.58,
+    "metallic_scalar": 0.05,
+    "contact_ao_intensity": 0.85,
+    "emissive_stress_param": "TorqueStressRatio"
+  }
+}

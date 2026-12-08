@@ -1,0 +1,42 @@
+{
+  "schema": "unite.ue5.metasounds.v1",
+  "creature": "folding_chair",
+  "metasound_source": "/Game/UNITE/Audio/MS_UNITE_PhysicsGrainPlayer",
+  "grain_player": {
+    "enable_servo_whine": false,
+    "base_pitch_hz": 95.0,
+    "grain_rate_hz": 24.0,
+    "grain_duration_ms": 42.0,
+    "pitch_from_mean_joint_vel": {
+      "min_rad_s": 0.2,
+      "max_rad_s": 10.0,
+      "semitone_span": 14.0
+    },
+    "gain_from_torque_ratio": {
+      "threshold": 0.15,
+      "max_db": -8.0
+    }
+  },
+  "footsteps": {
+    "contact_sites": [],
+    "contact_roles": [
+      "joint_0",
+      "joint_1",
+      "joint_2",
+      "joint_3"
+    ],
+    "impact_impulse_threshold_n": 35.0,
+    "surface_switch_param": "SurfaceType",
+    "surfaces": [
+      "lab",
+      "court",
+      "track",
+      "rocky",
+      "soft_mat"
+    ],
+    "spatialization": {
+      "hrtf": true,
+      "attenuation_radius_m": 18.0
+    }
+  }
+}
