@@ -37,7 +37,7 @@
       "hardware": false,
       "hashes": {
         "interface_sha256": "e28cc06c1283cd25597e607bb7997c7dd91595b3500e59ec6f83bd9afc5bb589",
-        "morphology_sha256": "6b45f446ac24523784a27aa2a196b89330fed645e3475405100a0da3f4d352e2",
+        "morphology_sha256": "d93f48aea1d4f83bb478d0a5ada2a51231ca2c9598304192ace18c8fe8aae2e9",
         "physics_sha256": "1a51633ee6bd284bc691eeeda78a7bc05bc889eacfd62ecac1d54b88fa81fa28",
         "interface_sha256_16": "e28cc06c1283cd25"
       }

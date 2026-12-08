@@ -5,7 +5,7 @@
   "envelope_sha256": "0737a8a42619113cbb4d3d4271ba129b37c65a10988b81610b752490d053b20a",
   "creature": "folding_chair",
   "interface_sha256": "e28cc06c1283cd25597e607bb7997c7dd91595b3500e59ec6f83bd9afc5bb589",
-  "morphology_sha256": "6b45f446ac24523784a27aa2a196b89330fed645e3475405100a0da3f4d352e2",
+  "morphology_sha256": "d93f48aea1d4f83bb478d0a5ada2a51231ca2c9598304192ace18c8fe8aae2e9",
   "physics_sha256": "1a51633ee6bd284bc691eeeda78a7bc05bc889eacfd62ecac1d54b88fa81fa28",
   "skill": {
     "name": "walk",
@@ -154,13 +154,13 @@
   "trainer": {
     "algorithm": "ppo",
     "seed": 0,
-    "env_steps": 2457600,
+    "env_steps": 6389760,
     "num_envs": 2048,
     "hyperparameters": {
       "lr": 0.001,
       "critic_lr": 0.001,
       "steps_per_env": 24,
-      "iters": 50,
+      "iters": 130,
       "epochs": 5,
       "minibatches": 4,
       "desired_kl": 0.01,
@@ -197,11 +197,11 @@
       "njmax_per_world": 1024,
       "slope": "tilted gravity per world (as RealEarthEnv and the eval), true-gravity IMU",
       "terrain": "rocky heightfield on a mocap body, per-world mocap_pos (as RealEarthEnv and the eval)",
-      "steps_per_s": 10457.7
+      "steps_per_s": 19354.2
     },
-    "wall_s": 306.72,
+    "wall_s": 401.6,
     "mujoco": "4.1.0",
-    "ort_vs_torch_max_abs_diff": 3.5762786865234375e-07
+    "ort_vs_torch_max_abs_diff": 4.76837158203125e-07
   },
   "logs": {
     "file": "train_log.csv"
@@ -212,117 +212,117 @@
       "nominal": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.431,
-        "peak_torque_frac": 0.1549,
+        "lin_vel_err_mps": 0.2984,
+        "peak_torque_frac": 0.56,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
         "pass": false,
-        "progress_frac": 0.0011
+        "progress_frac": 0.3749
       },
       "friction_lo": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.3917,
-        "peak_torque_frac": 0.1575,
+        "lin_vel_err_mps": 0.2469,
+        "peak_torque_frac": 0.4875,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
-        "pass": false,
-        "progress_frac": 0.0019
+        "pass": true,
+        "progress_frac": 0.4682
       },
       "friction_hi": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.3568,
-        "peak_torque_frac": 0.1812,
+        "lin_vel_err_mps": 0.3319,
+        "peak_torque_frac": 0.6808,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
         "pass": false,
-        "progress_frac": 0.0012
+        "progress_frac": 0.0854
       },
       "payload_hi": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.3934,
-        "peak_torque_frac": 0.1486,
+        "lin_vel_err_mps": 0.2968,
+        "peak_torque_frac": 0.5803,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
         "pass": false,
-        "progress_frac": 0.0007
+        "progress_frac": 0.2954
       },
       "motor_weak": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.3159,
-        "peak_torque_frac": 0.1965,
+        "lin_vel_err_mps": 0.2401,
+        "peak_torque_frac": 0.6999,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
-        "pass": false,
-        "progress_frac": -0.0003
+        "pass": true,
+        "progress_frac": 0.3063
       },
       "latency_max": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.363,
-        "peak_torque_frac": 0.2354,
+        "lin_vel_err_mps": 0.2774,
+        "peak_torque_frac": 0.5494,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
         "pass": false,
-        "progress_frac": 0.0006
+        "progress_frac": 0.3001
       },
       "push": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.3768,
-        "peak_torque_frac": 0.1776,
+        "lin_vel_err_mps": 0.2866,
+        "peak_torque_frac": 0.5848,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
         "pass": false,
-        "progress_frac": -0.0
+        "progress_frac": 0.322
       },
       "slope": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.356,
-        "peak_torque_frac": 0.1932,
+        "lin_vel_err_mps": 0.2819,
+        "peak_torque_frac": 0.5204,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
         "pass": false,
-        "progress_frac": -0.0019
+        "progress_frac": 0.2828
       },
       "rough": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.3056,
-        "peak_torque_frac": 0.1379,
+        "lin_vel_err_mps": 0.2492,
+        "peak_torque_frac": 0.6024,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
-        "pass": false,
-        "progress_frac": -0.001
+        "pass": true,
+        "progress_frac": 0.2205
       },
       "sensor_noise": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.2775,
-        "peak_torque_frac": 0.1615,
+        "lin_vel_err_mps": 0.2087,
+        "peak_torque_frac": 0.5254,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
         "sim_minutes": 3.333,
-        "pass": false,
-        "progress_frac": -0.0001
+        "pass": true,
+        "progress_frac": 0.332
       }
     },
     "rules_sha256": "03bef98f1d487a5e64cdf0f28b2917e641033896a21d9c80a01fdb46d5a353ac"
   },
   "benchmark": {
-    "steps_per_s": 8012.5
+    "steps_per_s": 15910.7
   }
 }

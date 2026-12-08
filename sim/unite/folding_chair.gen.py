@@ -19,24 +19,24 @@ N_OBS = 55
 N_ACTION = 9
 N_ROLES = 9
 MORPHOLOGY_ID = 1
-MORPHOLOGY_DESC: Tuple[float, ...] = (0.202, 0.317, 0.155, 0.165, 0.275, 1.0, 0.45, 0.0)
+MORPHOLOGY_DESC: Tuple[float, ...] = (0.45804, 0.42, 0.15, 0.17, 0.28333, 1.0, 0.5, 0.0)
 ACTION_CLIP_LO = -5.0
 ACTION_CLIP_HI = 5.0
 
 INTERFACE_SHA256 = 'e28cc06c1283cd25597e607bb7997c7dd91595b3500e59ec6f83bd9afc5bb589'
-MORPHOLOGY_SHA256 = '6b45f446ac24523784a27aa2a196b89330fed645e3475405100a0da3f4d352e2'
+MORPHOLOGY_SHA256 = 'd93f48aea1d4f83bb478d0a5ada2a51231ca2c9598304192ace18c8fe8aae2e9'
 PHYSICS_SHA256 = '1a51633ee6bd284bc691eeeda78a7bc05bc889eacfd62ecac1d54b88fa81fa28'
 INTERFACE_SHA256_16 = 'e28cc06c1283cd25'
 
 CANONICAL_ROLES: Tuple[str, ...] = ('joint_0', 'joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5', 'joint_6', 'joint_7', 'joint_8')
 ROLE_MASK: Tuple[int, ...] = (1, 1, 1, 1, 1, 1, 1, 1, 1)
-ROLE_JOINT_NAMES: Tuple[str, ...] = ('back_fold', 'fl_hip', 'fl_calf', 'fr_hip', 'fr_calf', 'rl_hip', 'rl_calf', 'rr_hip', 'rr_calf')
+ROLE_JOINT_NAMES: Tuple[str, ...] = ('backrest_fold', 'fl_hip', 'fl_knee_pitch', 'fr_hip', 'fr_knee_pitch', 'rl_hip', 'rl_knee_pitch', 'rr_hip', 'rr_knee_pitch')
 ROLE_DEFAULTS: Tuple[float, ...] = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-ROLE_ACTION_SCALE: Tuple[float, ...] = (0.32142857142857145, 0.32142857142857145, 0.32142857142857145, 0.32142857142857145, 0.32142857142857145, 0.32142857142857145, 0.32142857142857145, 0.32142857142857145, 0.32142857142857145)
-ROLE_KP: Tuple[float, ...] = (35.0, 35.0, 35.0, 35.0, 35.0, 35.0, 35.0, 35.0, 35.0)
-ROLE_KD: Tuple[float, ...] = (2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5)
-ROLE_SOFT_LO: Tuple[float, ...] = (-0.675, -0.675, -0.675, -0.675, -0.675, -0.675, -0.675, -0.675, -0.675)
-ROLE_SOFT_HI: Tuple[float, ...] = (0.675, 0.675, 0.675, 0.675, 0.675, 0.675, 0.675, 0.675, 0.675)
+ROLE_ACTION_SCALE: Tuple[float, ...] = (0.3125, 0.3125, 0.3125, 0.3125, 0.3125, 0.3125, 0.3125, 0.3125, 0.3125)
+ROLE_KP: Tuple[float, ...] = (40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0)
+ROLE_KD: Tuple[float, ...] = (3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0)
+ROLE_SOFT_LO: Tuple[float, ...] = (-0.765, -0.765, -0.765, -0.765, -0.765, -0.765, -0.765, -0.765, -0.765)
+ROLE_SOFT_HI: Tuple[float, ...] = (0.765, 0.765, 0.765, 0.765, 0.765, 0.765, 0.765, 0.765, 0.765)
 ROLE_MOTOR_SLOTS: Tuple[int, ...] = (-1, -1, -1, -1, -1, -1, -1, -1, -1)
 
 SLOTS: Dict[str, Tuple[int, int, float]] = {'joint_pos_rel': (0, 9, 1.0), 'joint_vel': (9, 9, 0.1), 'prev_action': (18, 9, 1.0), 'base_ang_vel': (27, 3, 0.25), 'projected_gravity': (30, 3, 1.0), 'velocity_commands': (33, 3, 1.0), 'gait_phase': (36, 2, 1.0), 'role_mask': (38, 9, 1.0), 'morphology_desc': (47, 8, 1.0)}
