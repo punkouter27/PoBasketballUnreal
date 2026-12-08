@@ -3,5 +3,7 @@
   "brains_dir": "unite/brains",
   "no_index": "PoBasketballUnreal loads unite/brains/ by path",
   "runtime_lang": "py",
-  "out_dir": "sim/unite"
+  "out_dir": "sim/unite",
+  "accept_script": "Scripts/accept_brain.ps1",
+  "accept_creatures": ["*"]
 }
