@@ -100,13 +100,13 @@ bool UStreetballDirector::LoadTransitionTable(const FString& Path)
 	TMap<FString, FString> NewFiles;
 
 	const TSharedPtr<FJsonObject> Pol = J->GetObjectField(TEXT("policies"));
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& E : Pol->Values)
+	for (const TPair<FString, TSharedPtr<FJsonValue>> E : Pol->Values)
 	{
 		const TSharedPtr<FJsonObject> O = E.Value->AsObject();
 		if (O.IsValid()) NewFiles.Add(E.Key, O->GetStringField(TEXT("file")));
 	}
 	const TSharedPtr<FJsonObject> Lay = J->GetObjectField(TEXT("task_block_layouts"));
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& E : Lay->Values)
+	for (const TPair<FString, TSharedPtr<FJsonValue>> E : Lay->Values)
 	{
 		TArray<FString> Fields;
 		for (const TSharedPtr<FJsonValue>& V : E.Value->AsArray()) Fields.Add(V->AsString());
@@ -114,7 +114,7 @@ bool UStreetballDirector::LoadTransitionTable(const FString& Path)
 		NewLayouts.Add(E.Key, Fields);
 	}
 	const TSharedPtr<FJsonObject> States = J->GetObjectField(TEXT("states"));
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& E : States->Values)
+	for (const TPair<FString, TSharedPtr<FJsonValue>> E : States->Values)
 	{
 		EStreetballState St;
 		if (!StateFromName(E.Key, St)) { UE_LOG(LogStreetball, Warning, TEXT("Director: unknown state %s in table"), *E.Key); continue; }

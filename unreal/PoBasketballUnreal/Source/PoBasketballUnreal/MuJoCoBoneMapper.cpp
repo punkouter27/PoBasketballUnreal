@@ -52,7 +52,7 @@ bool UMuJoCoBoneMapper::Initialize(USkeletalMeshComponent* InMesh, UMuJoCoSim* I
 	PelvisBody = Sim->BodyId(TEXT("pelvis"));
 	TorsoBody = Sim->BodyId(TEXT("torso"));
 
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& Entry : Map->Values)
+	for (const TPair<FString, TSharedPtr<FJsonValue>> Entry : Map->Values)
 	{
 		const FString BodyName = Entry.Key;
 		const TSharedPtr<FJsonObject> Obj = Entry.Value->AsObject();

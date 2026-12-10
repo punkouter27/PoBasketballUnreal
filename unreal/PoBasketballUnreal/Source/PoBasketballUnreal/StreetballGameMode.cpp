@@ -41,10 +41,9 @@ void AStreetballGameMode::BeginPlay()
 		UE_LOG(LogStreetball, Log, TEXT("Spawned AUniteR1CourtWorld (-StreetballR1 mode)"));
 		return;
 	}
-	for (TActorIterator<AStreetballWorld> It(GetWorld()); It; ++It)
+	if (TActorIterator<AStreetballWorld> It(GetWorld()); It)
 	{
 		World = *It;
-		break;
 	}
 	if (!World)
 	{

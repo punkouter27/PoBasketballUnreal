@@ -253,7 +253,7 @@ void AStreetballCharacter::AttachMetaHuman(const TSharedPtr<FJsonObject>& Parts,
 	const TSharedPtr<FJsonObject>* Grooms_ = nullptr;
 	if (SlotFace && Parts->TryGetObjectField(TEXT("grooms"), Grooms_))
 	{
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& G : (*Grooms_)->Values)
+		for (const TPair<FString, TSharedPtr<FJsonValue>> G : (*Grooms_)->Values)
 		{
 			const TSharedPtr<FJsonObject> O = G.Value->AsObject();
 			UGroomAsset* GA = LoadObject<UGroomAsset>(nullptr, *O->GetStringField(TEXT("groom")), nullptr, LOAD_NoWarn | LOAD_Quiet);
@@ -470,12 +470,12 @@ int32 AStreetballWorld::ApplyLocalScans()
 	const TSharedPtr<FJsonObject>* Targets = nullptr;
 	if (!Root->TryGetObjectField(TEXT("targets"), Targets)) return 0;
 	int32 Applied = 0;
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& T : (*Targets)->Values)
+	for (const TPair<FString, TSharedPtr<FJsonValue>> T : (*Targets)->Values)
 	{
 		const TSharedPtr<FJsonObject> Cfg = T.Value->AsObject();
 		TMap<FName, UTexture*> Textures;
 		bool bAll = true;
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& P : Cfg->GetObjectField(TEXT("textures"))->Values)
+		for (const TPair<FString, TSharedPtr<FJsonValue>> P : Cfg->GetObjectField(TEXT("textures"))->Values)
 		{
 			UTexture* Tex = LoadObject<UTexture>(nullptr, *P.Value->AsString(), nullptr, LOAD_NoWarn | LOAD_Quiet);
 			if (!Tex) { bAll = false; break; }
@@ -490,7 +490,7 @@ int32 AStreetballWorld::ApplyLocalScans()
 			{
 				MID = UMaterialInstanceDynamic::Create(O.Value, this);
 				for (const TPair<FName, UTexture*>& X : Textures) MID->SetTextureParameterValue(X.Key, X.Value);
-				for (const TPair<FString, TSharedPtr<FJsonValue>>& S : Cfg->GetObjectField(TEXT("scalars"))->Values)
+				for (const TPair<FString, TSharedPtr<FJsonValue>> S : Cfg->GetObjectField(TEXT("scalars"))->Values)
 					MID->SetScalarParameterValue(FName(*S.Key), (float)S.Value->AsNumber());
 			}
 			O.Value = MID;
