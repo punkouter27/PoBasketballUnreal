@@ -14,8 +14,7 @@ public:
 #if !PLATFORM_WINDOWS
 		// Android: libmujoco.so is linked directly (no delay-load), so there is nothing to resolve.
 		UE_LOG(LogMuJoCo, Log, TEXT("libmujoco (header %d, library %d)"), mjVERSION_HEADER, mj_version());
-		return;
-#endif
+#else
 		// mujoco.dll is delay-loaded; resolve it from the plugin's ThirdParty/bin (or next to the
 		// executable, where RuntimeDependencies stages it for packaged builds).
 		const TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("MuJoCoRuntime"));
@@ -41,6 +40,7 @@ public:
 				UE_LOG(LogMuJoCo, Error, TEXT("mujoco.dll version %d does not match header %d"), mj_version(), mjVERSION_HEADER);
 			}
 		}
+#endif
 	}
 
 	virtual void ShutdownModule() override

@@ -82,7 +82,7 @@ struct POBASKETBALLUNREAL_API FStreetballStateRow
 
 /**
  * The autonomous "coach": picks the active skill policy family, builds its 12-float task block
- * from the layout in shared/transition_table.json (mirrors sim/streetball/levels/*.py), tracks
+ * from the layout in shared/transition_table.json (mirrors sim/streetball/levels/<level>.py), tracks
  * PRD tier milestones, runs the scramble countdown and orders hard resets. Pure logic over
  * FTrackedState so it is testable without a sim. Built-in defaults equal transition_table.json v1,
  * so it also works when the table file is absent.
