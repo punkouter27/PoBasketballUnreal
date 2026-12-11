@@ -37,7 +37,14 @@ sky_c.set_editor_property("real_time_capture", True)
 atm = ell.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0))
 atm.set_actor_label("SkyAtmosphere")
 
-world_cls = unreal.load_class(None, "/Script/PoBasketballUnreal.StreetballWorld")
+# Phones need an IsSky mesh for the atmosphere to draw (else black sky): see add_sky_dome.py.
+import importlib.util, os
+_spec = importlib.util.spec_from_file_location("add_sky_dome", os.path.join(os.path.dirname(os.path.abspath(__file__)), "add_sky_dome.py"))
+_dome = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_dome)
+_dome.add_sky_dome()
+
+world_cls =unreal.load_class(None, "/Script/PoBasketballUnreal.StreetballWorld")
 w = ell.spawn_actor_from_class(world_cls, unreal.Vector(0, 0, 0))
 w.set_actor_label("StreetballWorld")
 
