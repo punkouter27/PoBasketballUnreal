@@ -1,10 +1,37 @@
 #include "MuJoCoSim.h"
 #include "Misc/Paths.h"
+#include "Misc/FileHelper.h"
+#include "HAL/FileManager.h"
 
 void UMuJoCoSim::BeginDestroy()
 {
 	Unload();
 	Super::BeginDestroy();
+}
+
+// A packaged game keeps Content files inside its pak (on Android, inside the APK/OBB), where MuJoCo's own fopen
+// cannot reach them. Unreal's file manager can, so read the XML's folder through it into a MuJoCo VFS, named
+// relative to that folder, so <include file="court.xml"/> and mesh paths resolve the same way as on disk.
+static mjModel* LoadXmlThroughVfs(const FString& Full, char* Error, int ErrorSize)
+{
+	const FString Dir = FPaths::GetPath(Full);
+	TArray<FString> Files;
+	IFileManager::Get().FindFilesRecursive(Files, *Dir, TEXT("*"), true, false);
+	if (Files.Num() == 0) return nullptr;
+
+	mjVFS Vfs;
+	mj_defaultVFS(&Vfs);
+	for (const FString& File : Files)
+	{
+		TArray<uint8> Bytes;
+		if (!FFileHelper::LoadFileToArray(Bytes, *File)) continue;
+		FString Rel = File;
+		FPaths::MakePathRelativeTo(Rel, *(Dir + TEXT("/")));
+		mj_addBufferVFS(&Vfs, TCHAR_TO_UTF8(*Rel), Bytes.GetData(), Bytes.Num());
+	}
+	mjModel* M = mj_loadXML(TCHAR_TO_UTF8(*FPaths::GetCleanFilename(Full)), &Vfs, Error, ErrorSize);
+	mj_deleteVFS(&Vfs);
+	return M;
 }
 
 bool UMuJoCoSim::LoadXml(const FString& Path)
@@ -13,6 +40,12 @@ bool UMuJoCoSim::LoadXml(const FString& Path)
 	char Error[1024] = {0};
 	const FString Full = FPaths::ConvertRelativePathToFull(Path);
 	Model = mj_loadXML(TCHAR_TO_UTF8(*Full), nullptr, Error, sizeof(Error));
+	if (!Model && IFileManager::Get().FileExists(*Full))
+	{
+		Error[0] = 0;
+		Model = LoadXmlThroughVfs(Full, Error, sizeof(Error));
+		if (Model) UE_LOG(LogMuJoCo, Log, TEXT("mj_loadXML(%s): read through the pak into a VFS"), *Full);
+	}
 	if (!Model)
 	{
 		UE_LOG(LogMuJoCo, Error, TEXT("mj_loadXML(%s) failed: %s"), *Full, UTF8_TO_TCHAR(Error));
