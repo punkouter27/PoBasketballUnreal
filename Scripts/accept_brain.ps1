@@ -23,7 +23,6 @@ $sc = Get-Content -Raw $sidecarPath | ConvertFrom-Json
 $creature = [string]$sc.creature
 $testName = switch ($creature) {
     'unitree_r1_a5' { 'Streetball.Unite.CourtSync' }
-    'folding_chair' { 'Streetball.Unite.PrimitiveCourtWalk' }
     default         { 'Streetball.Unite.LockAndContract' }
 }
 

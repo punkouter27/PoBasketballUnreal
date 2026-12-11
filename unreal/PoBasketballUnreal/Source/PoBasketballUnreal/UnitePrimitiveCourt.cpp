@@ -530,12 +530,12 @@ void AUnitePrimitiveCourtWorld::BeginPlay()
 	bSelfTest = FParse::Param(FCommandLine::Get(), TEXT("StreetballPrimitiveSelfTest"));
 	const bool bAllowDev = FParse::Param(FCommandLine::Get(), TEXT("StreetballUniteAllowDev")) || bSelfTest;
 
-	FString IdArg = TEXT("folding_chair");
+	FString IdArg;
 	FParse::Value(FCommandLine::Get(), TEXT("StreetballPrimitive="), IdArg);
 	FString BrainArg;
 	FParse::Value(FCommandLine::Get(), TEXT("StreetballPrimitiveBrain="), BrainArg);
 
-	if (!Setup(GetWorld(), IdArg, BrainArg, bAllowDev))
+	if (IdArg.IsEmpty() || !Setup(GetWorld(), IdArg, BrainArg, bAllowDev))
 	{
 		UE_LOG(LogStreetball, Error, TEXT("[StreetballPrimitive] Setup failed for '%s': %s"), *IdArg, *LastRefusal);
 		if (bSelfTest)
