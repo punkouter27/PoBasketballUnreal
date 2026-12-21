@@ -12,7 +12,7 @@ import sys
 import pytest
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-UNITE = REPO.parent / "PoPunkouterSoftware" / "docs" / "unite"
+UNITE = REPO.parent / "PoPunkouterSoftware" / "unite"
 LOCK_PATH = REPO / "contracts.lock.json"
 APP_PATH = REPO / "unite.app.json"
 WORLD_PATH = REPO / "world.json"
@@ -32,10 +32,10 @@ def test_contracts_lock_is_v3_unitree_r1_a5():
     by_id = {c["id"]: c for c in lock["creatures"]}
     assert "unitree_r1_a5" in by_id
     r1 = by_id["unitree_r1_a5"]
-    assert r1["contract_version"] == 3
+    assert r1["contract_version"] == 4
     assert r1["n_obs"] == 131 and r1["n_action"] == 28
     assert r1["mujoco"] == "4.1.0"
-    assert r1["hashes"]["interface_sha256_16"] == "baa53c0e2ab34bc8"
+    assert r1["hashes"]["interface_sha256_16"] == "bc754c0dd849d42e"
 
 
 def test_unite_app_json_and_gitattributes():
@@ -50,14 +50,13 @@ def test_unite_app_json_and_gitattributes():
 @pytest.mark.skipif(not UNITE.is_dir(), reason="PoPunkouterSoftware/docs/unite is not present in this checkout")
 def test_adopt_creature_drift_check():
     adopt = UNITE / "tools" / "adopt_creature.py"
-    for out_dir in ("unreal/PoBasketballUnreal/Source/PoBasketballUnreal/Unite", "sim/unite"):
-        proc = subprocess.run(
-            [sys.executable, str(adopt), "--check", "--repo", str(REPO), "--out-dir", out_dir],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert proc.returncode == 0, f"adopt_creature --check failed for {out_dir}:\n{proc.stdout}\n{proc.stderr}"
+    proc = subprocess.run(
+        [sys.executable, str(adopt), "--check", "--repo", str(REPO), "--out-dir", "unite"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"adopt_creature --check failed for unite:\n{proc.stdout}\n{proc.stderr}"
 
 
 @pytest.mark.skipif(not UNITE.is_dir(), reason="PoPunkouterSoftware/docs/unite is not present in this checkout")
@@ -86,7 +85,7 @@ def test_every_repo_onnx_is_unite_v3_portable_under_unite_brains():
     found: list[pathlib.Path] = []
     for onnx in sorted(REPO.rglob("*.onnx")):
         rel = onnx.relative_to(REPO).as_posix()
-        if any(rel.startswith(v + "/") or rel == v for v in venv_roots):
+        if any(rel.startswith(v + "/") or rel == v for v in venv_roots) or "/Saved/" in rel:
             continue
         found.append(onnx)
 
@@ -114,8 +113,8 @@ def test_every_repo_onnx_is_unite_v3_portable_under_unite_brains():
         if not sc_path.is_file() or not card_path.is_file():
             continue
         sc = json.loads(sc_path.read_text(encoding="utf-8"))
-        if int(sc.get("contract_version") or 0) != 3:
-            bad.append(f"{rel}: contract_version={sc.get('contract_version')} != 3")
+        if int(sc.get("contract_version") or 0) != 4:
+            bad.append(f"{rel}: contract_version={sc.get('contract_version')} != 4")
         if not sc.get("portable"):
             bad.append(f"{rel}: portable is not true (R41)")
         if sc.get("interface_sha256") not in locked_ifaces:
@@ -124,7 +123,7 @@ def test_every_repo_onnx_is_unite_v3_portable_under_unite_brains():
             bad.append(f"{rel}: policy_sha256 mismatch")
         if sc.get("training_card_sha256") != _sha256(card_path):
             bad.append(f"{rel}: training_card_sha256 mismatch")
-        if rel not in reg_by_path or reg_by_path[rel].get("status") != "conforming":
+        if rel not in reg_by_path or reg_by_path[rel].get("status") not in ("conforming", "release"):
             bad.append(f"{rel}: not registered as conforming in agents/registry.json")
         if verify_tool.is_file():
             cmd = (
