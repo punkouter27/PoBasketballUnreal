@@ -23,24 +23,6 @@
         "physics_sha256": "04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e",
         "interface_sha256_16": "bc754c0dd849d42e"
       }
-    },
-    {
-      "id": "test_bball_worm",
-      "contract_version": 4,
-      "path": "PoPunkouterSoftware/unite/creatures/test_bball_worm/contract.json",
-      "n_obs": 67,
-      "n_action": 12,
-      "control_dt": 0.02,
-      "decimation": 4,
-      "timestep": 0.005,
-      "mujoco": "4.1.0",
-      "hardware": false,
-      "hashes": {
-        "interface_sha256": "ed66b813010c41c6e42422209e1a5fb7dc3c3abbe64d28fe2199e3fa573de544",
-        "morphology_sha256": "7fb6ef69ac439de01b98f8abb554a90797d2bd87985379bc06397162fff93b56",
-        "physics_sha256": "1a51633ee6bd284bc691eeeda78a7bc05bc889eacfd62ecac1d54b88fa81fa28",
-        "interface_sha256_16": "ed66b813010c41c6"
-      }
     }
   ],
   "envelope": {
