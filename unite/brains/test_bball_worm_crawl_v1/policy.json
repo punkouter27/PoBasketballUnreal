@@ -1,0 +1,41 @@
+{
+  "policy_name": "policy",
+  "creature": "test_bball_worm",
+  "n_obs": 67,
+  "n_action": 12,
+  "opset": 17,
+  "input": "obs[1, 67]",
+  "output": "actions[1, 12]",
+  "interface_sha256": "ed66b813010c41c6e42422209e1a5fb7dc3c3abbe64d28fe2199e3fa573de544",
+  "interface_sha256_16": "ed66b813010c41c6",
+  "morphology_sha256": "7fb6ef69ac439de01b98f8abb554a90797d2bd87985379bc06397162fff93b56",
+  "physics_sha256": "1a51633ee6bd284bc691eeeda78a7bc05bc889eacfd62ecac1d54b88fa81fa28",
+  "policy_sha256": "95063b48e7074409f037f22c39aa6ad817c73fa0d62fee27c30f91508a9b29ad",
+  "mujoco": "4.1.0",
+  "contract_version": 4,
+  "unite_version": "v4.0",
+  "contract_path": "PoPunkouterSoftware/unite/creatures/test_bball_worm/contract.json",
+  "status": "conforming",
+  "training_card": "policy.training.json",
+  "training_card_sha256": "86d279e1464f105e5baa317ba1bfbfd840d7222ab4ffcc99fa93b317e6ef7946",
+  "envelope_version": 6,
+  "envelope_sha256_16": "e596a4b47a4d360a",
+  "tier": "smoke",
+  "skill": "crawl",
+  "scope": "portable",
+  "ready": false,
+  "not_ready_reasons": [
+    "tier smoke is never portable; retrain at release (>= 10,000,000 steps)",
+    "eval nominal: progress_frac 0.0012 < 0.3 (covers too little of the commanded distance)",
+    "eval friction_lo: progress_frac 0.0006 < 0.3 (covers too little of the commanded distance)",
+    "eval push: progress_frac 0.0021 < 0.3 (covers too little of the commanded distance)",
+    "eval slope: progress_frac -0.0024 < 0.3 (covers too little of the commanded distance)",
+    "eval rough: progress_frac 0.0011 < 0.3 (covers too little of the commanded distance)"
+  ],
+  "portable": false,
+  "robot_ready": false,
+  "not_robot_ready_reasons": [
+    "tier 'smoke' is not 'robot'; a physical robot needs tier robot (R43)",
+    "not portable, so not robot-ready"
+  ]
+}
