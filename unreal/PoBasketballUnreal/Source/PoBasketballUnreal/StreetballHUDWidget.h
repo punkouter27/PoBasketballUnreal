@@ -53,6 +53,8 @@ public:
 	void SetSubtitle(const FString& Text);
 	FString GetSubtitle() const;
 	bool IsTelemetryVisible() const { return bTelemetryVisible; }
+	bool IsSettingsOpen() const { return bSettingsOpen; }
+	void ToggleSettingsMenu();
 	/** Trigger a GPU-cheap Slate screen wipe on camera cuts or demo mode transitions. */
 	void TriggerScreenWipe(float DurationS = 0.18f);
 	/** Trigger a brief accent highlight on HUD badges when user input fires an action. */
@@ -95,6 +97,7 @@ public:
 protected:
 	virtual TSharedRef<SWidget> RebuildWidget() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 	virtual int32 NativePaint(const FPaintArgs& Args, const FGeometry& AllottedGeometry, const FSlateRect& MyCullingRect,
 	                          FSlateWindowElementList& OutDrawElements, int32 LayerId, const FWidgetStyle& InWidgetStyle, bool bParentEnabled) const override;
 
@@ -110,6 +113,13 @@ protected:
 	UPROPERTY() TObjectPtr<UTextBlock> StampText;
 	UPROPERTY() TObjectPtr<UTextBlock> ModeBannerText;
 	UPROPERTY() TObjectPtr<UTextBlock> PolicyFpsText;
+	UPROPERTY() TObjectPtr<UButton> SettingsButton;
+	UPROPERTY() TObjectPtr<UBorder> SettingsPanel;
+	bool bSettingsOpen = false;
+	UFUNCTION() void OnSettingsToggleClicked();
+	UFUNCTION() void OnSettingsDemoClicked();
+	UFUNCTION() void OnSettingsCameraClicked();
+	UFUNCTION() void OnSettingsDiagClicked();
 	UPROPERTY() TObjectPtr<UTextBlock> TelemetryText;
 	UPROPERTY() TObjectPtr<UTextBlock> BottomBarText;
 	UPROPERTY() TObjectPtr<UTextBlock> SubtitleText;

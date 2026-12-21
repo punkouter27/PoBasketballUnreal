@@ -1,11 +1,11 @@
 {
   "card_version": 1,
-  "unite_version": "v3.2",
-  "envelope_version": 3,
-  "envelope_sha256": "0737a8a42619113cbb4d3d4271ba129b37c65a10988b81610b752490d053b20a",
+  "unite_version": "v4.0",
+  "envelope_version": 4,
+  "envelope_sha256": "67971e4d8bc3d4adb1743aaaa89b3772fba256a009c8e7ad4ee7268cfd988321",
   "creature": "unitree_r1_a5",
-  "interface_sha256": "baa53c0e2ab34bc8bf5b02ed6d4b7a068ecd28f399c12f9bf98358c23c0f5c6b",
-  "morphology_sha256": "b49bb36630232e25eebfd43e76bfb3f81b9d738fbd7f0bc7e48e4eb105a13ca3",
+  "interface_sha256": "bc754c0dd849d42ed1d5e71be2109c88e52c5044886a7a2b311e17a8d71a0b0d",
+  "morphology_sha256": "e3390c0543a0f42b7e24a4bf1b6872014af8f0c7b6b749955bb2bd85a7c00bde",
   "physics_sha256": "04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e",
   "skill": {
     "name": "stand",
@@ -229,7 +229,7 @@
       "friction_lo": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.0297,
+        "lin_vel_err_mps": 0.0298,
         "peak_torque_frac": 0.647,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
@@ -249,7 +249,7 @@
       "payload_hi": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.0537,
+        "lin_vel_err_mps": 0.0532,
         "peak_torque_frac": 0.7004,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
@@ -299,7 +299,7 @@
       "rough": {
         "episodes": 20,
         "falls_per_min": 0.0,
-        "lin_vel_err_mps": 0.037,
+        "lin_vel_err_mps": 0.0369,
         "peak_torque_frac": 0.6521,
         "joint_limit_hits_per_min": 0.0,
         "falls": 0,
@@ -316,9 +316,37 @@
         "sim_minutes": 3.333,
         "pass": true
       }
-    }
+    },
+    "rules_sha256": "3b2cfe1c0603f31e9b25bd18d8582d80884d6b025a6a55ea5e0841a1871f78ad",
+    "rechecked": "2026-12-11T18:35:58+00:00"
   },
   "benchmark": {
     "steps_per_s": 21444.4
+  },
+  "migrated": {
+    "from": "v3.2",
+    "to": "v4.0",
+    "date": "2026-12-11T18:34:39+00:00",
+    "tool": "recheck_brains.py migrate",
+    "note": "v4 changed recipes and metadata only; the onnx is unchanged and was graded again on its corners",
+    "policy_sha256": "effa1edd71771c16d4608bc8ed1f90ccfa121035eccf0bc1e61986f3ff16c5cb",
+    "old_pins": {
+      "card morphology_sha256": "b49bb36630232e25eebfd43e76bfb3f81b9d738fbd7f0bc7e48e4eb105a13ca3",
+      "sidecar morphology_sha256": "b49bb36630232e25eebfd43e76bfb3f81b9d738fbd7f0bc7e48e4eb105a13ca3",
+      "card interface_sha256": "baa53c0e2ab34bc8bf5b02ed6d4b7a068ecd28f399c12f9bf98358c23c0f5c6b",
+      "sidecar interface_sha256": "baa53c0e2ab34bc8bf5b02ed6d4b7a068ecd28f399c12f9bf98358c23c0f5c6b",
+      "card envelope_version": 3,
+      "card envelope_sha256": "0737a8a42619113cbb4d3d4271ba129b37c65a10988b81610b752490d053b20a",
+      "sidecar envelope_version": 3,
+      "sidecar envelope_sha256_16": "0737a8a42619113c"
+    },
+    "notes": [
+      "the card has no eval.rules_sha256 (graded before it was recorded); graded again by migrate"
+    ],
+    "v3_verdict": {
+      "passed": 10,
+      "total": 10,
+      "portable": true
+    }
   }
 }

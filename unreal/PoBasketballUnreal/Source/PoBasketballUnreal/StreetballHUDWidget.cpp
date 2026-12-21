@@ -213,14 +213,50 @@ TSharedRef<SWidget> UStreetballHUDWidget::RebuildWidget()
 		CenterSlot->SetPosition(FVector2D(0.f, StreetballUiTheme::SafeAreaMargin));
 		CenterSlot->SetAutoSize(true);
 
-		// Anchor 3: Top-Right FPS + active policy badge
+		// Anchor 3: Top-Right FPS + active policy badge + interactive Settings gear button (3 options: Demo, Camera, Diagnostics)
 		PolicyFpsText = MakeStyledText(TEXT("PolicyFps"), StreetballUiTheme::FontS, StreetballUiTheme::PolicyRef);
-		PolicyFpsText->SetText(FText::FromString(TEXT("60 FPS  |  ⚙ Settings (Esc)")));
+		PolicyFpsText->SetText(FText::FromString(TEXT("60 FPS")));
 		UCanvasPanelSlot* RightSlot = Canvas->AddChildToCanvas(PolicyFpsText);
 		RightSlot->SetAnchors(FAnchors(1.f, 0.f));
 		RightSlot->SetAlignment(FVector2D(1.f, 0.f));
-		RightSlot->SetPosition(FVector2D(-StreetballUiTheme::SafeAreaMargin, StreetballUiTheme::SafeAreaMargin));
+		RightSlot->SetPosition(FVector2D(-StreetballUiTheme::SafeAreaMargin - 48.f, StreetballUiTheme::SafeAreaMargin + 6.f));
 		RightSlot->SetAutoSize(true);
+
+		SettingsButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("SettingsGearButton"));
+		UTextBlock* GearLabel = MakeStyledText(TEXT("SettingsGearLabel"), StreetballUiTheme::FontM, FLinearColor::White);
+		GearLabel->SetText(FText::FromString(TEXT("⚙")));
+		SettingsButton->AddChild(GearLabel);
+		SettingsButton->OnClicked.AddDynamic(this, &UStreetballHUDWidget::OnSettingsToggleClicked);
+		UCanvasPanelSlot* GearSlot = Canvas->AddChildToCanvas(SettingsButton);
+		GearSlot->SetAnchors(FAnchors(1.f, 0.f));
+		GearSlot->SetAlignment(FVector2D(1.f, 0.f));
+		GearSlot->SetPosition(FVector2D(-StreetballUiTheme::SafeAreaMargin, StreetballUiTheme::SafeAreaMargin));
+		GearSlot->SetAutoSize(true);
+
+		SettingsPanel = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("SettingsPanel"));
+		SettingsPanel->SetBrushColor(StreetballUiTheme::PanelBg);
+		SettingsPanel->SetPadding(FMargin(StreetballUiTheme::Space3));
+		SettingsPanel->SetVisibility(ESlateVisibility::Collapsed);
+		UVerticalBox* SettingsBox = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(), TEXT("SettingsBox"));
+		auto AddSettingBtn = [this, SettingsBox, &MakeStyledText](const TCHAR* Name, const TCHAR* Label) -> UButton*
+		{
+			UButton* Btn = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), Name);
+			UTextBlock* Txt = MakeStyledText(nullptr, StreetballUiTheme::FontS, StreetballUiTheme::TextPrimary);
+			Txt->SetText(FText::FromString(Label));
+			Btn->AddChild(Txt);
+			SettingsBox->AddChildToVerticalBox(Btn)->SetPadding(FMargin(0.f, 2.f));
+			return Btn;
+		};
+		AddSettingBtn(TEXT("SettingsDemoBtn"), TEXT("Demo mode"))->OnClicked.AddDynamic(this, &UStreetballHUDWidget::OnSettingsDemoClicked);
+		AddSettingBtn(TEXT("SettingsCamBtn"), TEXT("Camera"))->OnClicked.AddDynamic(this, &UStreetballHUDWidget::OnSettingsCameraClicked);
+		AddSettingBtn(TEXT("SettingsDiagBtn"), TEXT("Diagnostics"))->OnClicked.AddDynamic(this, &UStreetballHUDWidget::OnSettingsDiagClicked);
+		SettingsPanel->SetContent(SettingsBox);
+		UCanvasPanelSlot* PanelSlot = Canvas->AddChildToCanvas(SettingsPanel);
+		PanelSlot->SetAnchors(FAnchors(1.f, 0.f));
+		PanelSlot->SetAlignment(FVector2D(1.f, 0.f));
+		PanelSlot->SetPosition(FVector2D(-StreetballUiTheme::SafeAreaMargin, StreetballUiTheme::SafeAreaMargin + 40.f));
+		PanelSlot->SetAutoSize(true);
+		SetIsFocusable(true);
 
 		// Anchor 4: Bottom-Left RL telemetry (reward / NaN-Inf); collapsed by default in Watch/Play
 		TelemetryText = MakeStyledText(TEXT("Telemetry"), StreetballUiTheme::FontXS, StreetballUiTheme::TextMuted);
@@ -306,6 +342,54 @@ void UStreetballHUDWidget::NativeTick(const FGeometry& MyGeometry, float InDelta
 	// Screen wipe & input pulse timers
 	if (WipeTimer > 0.f) WipeTimer = FMath::Max(0.f, WipeTimer - InDeltaTime);
 	if (InputPulseTimer > 0.f) InputPulseTimer = FMath::Max(0.f, InputPulseTimer - InDeltaTime);
+}
+
+void UStreetballHUDWidget::ToggleSettingsMenu()
+{
+	bSettingsOpen = !bSettingsOpen;
+	if (SettingsPanel)
+	{
+		SettingsPanel->SetVisibility(bSettingsOpen ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+	}
+}
+
+void UStreetballHUDWidget::OnSettingsToggleClicked() { ToggleSettingsMenu(); }
+
+void UStreetballHUDWidget::OnSettingsDemoClicked()
+{
+	if (UStreetballShowcaseSubsystem* Showcase = UStreetballShowcaseSubsystem::Get(this))
+	{
+		Showcase->StartDemo();
+	}
+	bSettingsOpen = false;
+	if (SettingsPanel) SettingsPanel->SetVisibility(ESlateVisibility::Collapsed);
+	TriggerInputPulse();
+}
+
+void UStreetballHUDWidget::OnSettingsCameraClicked()
+{
+	if (APlayerController* PC = GetOwningPlayer())
+	{
+		PC->ConsoleCommand(TEXT("StreetballCycleCamera"));
+	}
+	TriggerInputPulse();
+}
+
+void UStreetballHUDWidget::OnSettingsDiagClicked()
+{
+	SetTelemetryVisible(!bTelemetryVisible);
+	bSettingsOpen = false;
+	if (SettingsPanel) SettingsPanel->SetVisibility(ESlateVisibility::Collapsed);
+}
+
+FReply UStreetballHUDWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
+{
+	if (InKeyEvent.GetKey() == EKeys::Escape)
+	{
+		ToggleSettingsMenu();
+		return FReply::Handled();
+	}
+	return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
 }
 
 void UStreetballHUDWidget::TriggerScreenWipe(float DurationS)
