@@ -86,8 +86,8 @@ def collect_unite_brains() -> dict[str, dict]:
         if missing:
             raise SystemExit(f"unite/brains/{pkg.name}: missing {', '.join(missing)}")
         sc = json.loads((pkg / "policy.json").read_text(encoding="utf-8"))
-        if int(sc.get("contract_version") or 0) != 3 or not sc.get("portable"):
-            raise SystemExit(f"unite/brains/{pkg.name}: not a portable UNITE v3 brain")
+        if int(sc.get("contract_version") or 0) != 4 or not sc.get("portable"):
+            raise SystemExit(f"unite/brains/{pkg.name}: not a portable UNITE v4 brain")
         brains[pkg.name] = {
             "creature": sc["creature"],
             "skill": sc.get("skill", ""),

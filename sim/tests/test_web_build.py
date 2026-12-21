@@ -43,7 +43,7 @@ def test_build_stamps_version_and_commit():
     brains = json.loads((DIST / "data" / "brains.json").read_text(encoding="utf-8"))
     assert {"r1_stand_v5_portable", "r1_walk_v12_portable"} <= set(brains)
     for meta in brains.values():
-        assert meta["contract_version"] == 3 and meta["portable"] is True
+        assert meta["contract_version"] == 4 and meta["portable"] is True
         assert meta["n_obs"] == 131 and meta["n_action"] == 28
 
     # web/dist must never hold copied .onnx files outside unite/brains/
