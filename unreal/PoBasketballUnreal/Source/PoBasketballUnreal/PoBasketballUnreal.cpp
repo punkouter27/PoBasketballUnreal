@@ -20,8 +20,20 @@ namespace Streetball
 	}
 	FString UniteCreatureDir(const FString& CreatureId)
 	{
-		return FPaths::ConvertRelativePathToFull(FPaths::Combine(
-			RepoRootDir(), TEXT("../PoPunkouterSoftware/docs/unite/creatures"), CreatureId));
+		const FString LocalModel = FPaths::ConvertRelativePathToFull(
+			FPaths::Combine(RepoRootDir(), TEXT("unite/models"), CreatureId));
+		if (FPaths::FileExists(FPaths::Combine(LocalModel, TEXT("contract.json"))))
+		{
+			return LocalModel;
+		}
+		const FString SiblingCreature = FPaths::ConvertRelativePathToFull(
+			FPaths::Combine(RepoRootDir(), TEXT("../PoPunkouterSoftware/unite/creatures"), CreatureId));
+		if (FPaths::FileExists(FPaths::Combine(SiblingCreature, TEXT("contract.json"))))
+		{
+			return SiblingCreature;
+		}
+		return FPaths::ConvertRelativePathToFull(
+			FPaths::Combine(RepoRootDir(), TEXT("../PoPunkouterSoftware/docs/unite/creatures"), CreatureId));
 	}
 	FString UniteBrainDir() { return FPaths::Combine(RepoRootDir(), TEXT("unite/brains")); }
 }
