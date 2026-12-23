@@ -1,0 +1,124 @@
+{
+  "creature": "go2",
+  "model_sha256": "af920a20314c23f26c0b8a5b8bb89c3acb9f142b4cb35c0bca1708c005983625",
+  "interface_sha256_16": "c2983d90877a34a1",
+  "morphology_sha256_16": "ccea7b99b8459269",
+  "physics_sha256_16": "9736a404c19337c7",
+  "files": [
+    {
+      "path": "contract.json",
+      "sha256": "73a42b9cf4822d03d21665fdf9866b2cbbad6a77b4139d871f23c6547e84b4f6",
+      "bytes": 22977
+    },
+    {
+      "path": "creature.xml",
+      "sha256": "e468ecf83707c48be24b4b54567f933f7c5f9036e825e581b2ccd792e5075d8c",
+      "bytes": 12073
+    },
+    {
+      "path": "golden_role_obs.npz",
+      "sha256": "8fca33f0698b4da58915f9211263f5417288d7c0c853b63b9d047acb66c51967",
+      "bytes": 71408
+    },
+    {
+      "path": "import/import.json",
+      "sha256": "8848876a1a56b47a416a07e9a5d7770a41ff5eb2a7902717ba43d8326445d220",
+      "bytes": 700
+    },
+    {
+      "path": "import/source.xml",
+      "sha256": "2bbe1250a30d2be296cfd9d5db94a95bdb67c45334487d5f6f7f9aef39412981",
+      "bytes": 13495
+    },
+    {
+      "path": "meshes/base_0.obj",
+      "sha256": "8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0",
+      "bytes": 1330465
+    },
+    {
+      "path": "meshes/base_1.obj",
+      "sha256": "39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6",
+      "bytes": 811791
+    },
+    {
+      "path": "meshes/base_2.obj",
+      "sha256": "29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095",
+      "bytes": 294090
+    },
+    {
+      "path": "meshes/base_3.obj",
+      "sha256": "f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6",
+      "bytes": 379093
+    },
+    {
+      "path": "meshes/base_4.obj",
+      "sha256": "49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821",
+      "bytes": 7776234
+    },
+    {
+      "path": "meshes/calf_0.obj",
+      "sha256": "4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e",
+      "bytes": 877174
+    },
+    {
+      "path": "meshes/calf_1.obj",
+      "sha256": "51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817",
+      "bytes": 326865
+    },
+    {
+      "path": "meshes/calf_mirror_0.obj",
+      "sha256": "6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2",
+      "bytes": 876538
+    },
+    {
+      "path": "meshes/calf_mirror_1.obj",
+      "sha256": "f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a",
+      "bytes": 327261
+    },
+    {
+      "path": "meshes/foot.obj",
+      "sha256": "df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b",
+      "bytes": 1144729
+    },
+    {
+      "path": "meshes/hip_0.obj",
+      "sha256": "cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd",
+      "bytes": 2863864
+    },
+    {
+      "path": "meshes/hip_1.obj",
+      "sha256": "3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf",
+      "bytes": 2767918
+    },
+    {
+      "path": "meshes/thigh_0.obj",
+      "sha256": "bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec",
+      "bytes": 2841868
+    },
+    {
+      "path": "meshes/thigh_1.obj",
+      "sha256": "3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2",
+      "bytes": 1491320
+    },
+    {
+      "path": "meshes/thigh_mirror_0.obj",
+      "sha256": "07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b",
+      "bytes": 2817674
+    },
+    {
+      "path": "meshes/thigh_mirror_1.obj",
+      "sha256": "db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6",
+      "bytes": 1482261
+    },
+    {
+      "path": "role_map.json",
+      "sha256": "641cd3f9577d449beaa7ed6c1214e622649aed7978cfa7b650edbbb3a8b104f2",
+      "bytes": 578
+    },
+    {
+      "path": "scene.xml",
+      "sha256": "6526dd3bac1fc28219b07f0338d448d47bce4a25f930a80e351995433073692a",
+      "bytes": 2448
+    }
+  ]
+}
