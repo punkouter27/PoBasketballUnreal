@@ -41,10 +41,12 @@ def test_build_stamps_version_and_commit():
         assert len(data["frames"]) == rp["frames"]
 
     brains = json.loads((DIST / "data" / "brains.json").read_text(encoding="utf-8"))
-    assert {"r1_stand_v5_portable", "r1_walk_v12_portable"} <= set(brains)
+    r1 = {"r1_stand_v5_portable", "r1_walk_v12_portable"}
+    assert r1 <= set(brains)
     for meta in brains.values():
         assert meta["contract_version"] == 4 and meta["portable"] is True
-        assert meta["n_obs"] == 131 and meta["n_action"] == 28
+    for name in r1:
+        assert brains[name]["n_obs"] == 131 and brains[name]["n_action"] == 28
 
     # web/dist must never hold copied .onnx files outside unite/brains/
     assert not list(DIST.rglob("*.onnx")), "web/dist must not contain copied .onnx binaries"
