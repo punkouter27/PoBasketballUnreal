@@ -262,7 +262,7 @@ void UStreetballShowcaseSubsystem::AddWidgets()
 	if (bTouchButton)
 	{
 		ButtonWidget = SNew(SBox)
-			.HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(FMargin(8.f))
+			.HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(FMargin(8.f, 16.f, 112.f, 8.f))
 			.Visibility_Lambda([Weak] { return Weak.IsValid() && !Weak->IsDemoActive() ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
 			[
 				SNew(SBox).WidthOverride(44.f).HeightOverride(44.f)

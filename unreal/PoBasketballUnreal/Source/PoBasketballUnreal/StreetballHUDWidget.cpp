@@ -267,9 +267,12 @@ TSharedRef<SWidget> UStreetballHUDWidget::RebuildWidget()
 		BLSlot->SetPosition(FVector2D(StreetballUiTheme::SafeAreaMargin, -StreetballUiTheme::SafeAreaMargin));
 		BLSlot->SetAutoSize(true);
 
-		// Single compact bottom panel hint bar (Bottom-Center)
+		// Single compact bottom panel hint bar (Bottom-Center); hidden on touch devices
 		BottomBarText = MakeStyledText(TEXT("BottomBar"), StreetballUiTheme::FontXS, StreetballUiTheme::TextMuted);
 		BottomBarText->SetText(FText::FromString(TEXT("F1 Mode  |  F2 Camera  |  F3 Telemetry  |  F4 Policy  |  Space Pause  |  R Reset")));
+#if PLATFORM_ANDROID
+		BottomBarText->SetVisibility(ESlateVisibility::Collapsed);
+#endif
 		UCanvasPanelSlot* BotSlot = Canvas->AddChildToCanvas(BottomBarText);
 		BotSlot->SetAnchors(FAnchors(0.5f, 1.f));
 		BotSlot->SetAlignment(FVector2D(0.5f, 1.f));
@@ -582,9 +585,14 @@ void UStreetballHUDWidget::UpdateTelemetry(const FString& ModeLabel, const FStri
 
 void UStreetballHUDWidget::SetModeHint(const FString& HintText)
 {
+#if PLATFORM_ANDROID
+	if (BottomBarText) BottomBarText->SetVisibility(ESlateVisibility::Collapsed);
+	return;
+#else
 	if (!BottomBarText || HintText == LastModeHint) return;
 	LastModeHint = HintText;
 	BottomBarText->SetText(FText::FromString(HintText));
+#endif
 }
 
 int32 UStreetballHUDWidget::NativePaint(const FPaintArgs& Args, const FGeometry& Geo, const FSlateRect& Cull,
@@ -605,9 +613,10 @@ int32 UStreetballHUDWidget::NativePaint(const FPaintArgs& Args, const FGeometry&
 			FCoreStyle::Get().GetBrush("WhiteBrush"), ESlateDrawEffect::None, WipeColor);
 	}
 	if (!bLoose) return LayerId + 3;
-	// Countdown ring: bottom-left corner, sweeps down as the 3 s grace period runs out.
-	const FVector2D C(90.f, Size.Y - 90.f);
-	const float R = 42.f;
+	// Countdown ring: top-right under controls in portrait (clear of text stack), bottom-left in landscape.
+	const bool bPortrait = Size.X < Size.Y;
+	const FVector2D C = bPortrait ? FVector2D(Size.X - 58.f, 128.f) : FVector2D(90.f, Size.Y - 90.f);
+	const float R = bPortrait ? 30.f : 42.f;
 	const int32 Segs = 48;
 	TArray<FVector2D> Back, Arc;
 	for (int32 i = 0; i <= Segs; ++i)
