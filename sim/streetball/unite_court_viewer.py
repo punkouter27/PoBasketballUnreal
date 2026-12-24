@@ -1,7 +1,7 @@
 """Reusable interactive 3D MuJoCo viewer for exported UNITE models on PoBasketballUnreal's basketball court.
 
-    uv run python -m streetball.unite_court_viewer --creature go2 --brain go2_walk_v1
-    uv run python -m streetball.unite_court_viewer --creature go2 --brain go2_walk_v1 --headless 35
+uv run python -m streetball.unite_court_viewer --creature go2 --brain go2_walk_v1
+uv run python -m streetball.unite_court_viewer --creature go2 --brain go2_walk_v1 --headless 35
 """
 
 from __future__ import annotations
@@ -65,7 +65,9 @@ def _load_runtime(creature: str):
     raise SystemExit(f"No generated Python runtime found for '{creature}' in sim/unite/ or unite/")
 
 
-def _load_command_ranges(brain_dir: pathlib.Path) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float]]:
+def _load_command_ranges(
+    brain_dir: pathlib.Path,
+) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float]]:
     card_path = brain_dir / "policy.training.json"
     default = ((-0.4, 0.8), (-0.3, 0.3), (-0.5, 0.5))
     if not card_path.is_file():
@@ -92,16 +94,16 @@ def _build_host_xml(creature_dir: pathlib.Path, contract: dict, tmp: pathlib.Pat
     o = contract["physics"]["option"]
     host = tmp / f"court_with_{contract['creature']}.xml"
     host.write_text(
-        f"""<mujoco model="court_with_{contract['creature']}">
+        f"""<mujoco model="court_with_{contract["creature"]}">
   <compiler angle="radian" autolimits="true"/>
   <visual>
     <headlight ambient="0.45 0.45 0.48" diffuse="0.7 0.7 0.7" specular="0.2 0.2 0.2"/>
   </visual>
   <include file="{guest_court.as_posix()}"/>
-  <include file="{(creature_dir / 'creature.xml').as_posix()}"/>
-  <option timestep="0.002" integrator="implicitfast" cone="{CONES[int(o['cone'])]}"
+  <include file="{(creature_dir / "creature.xml").as_posix()}"/>
+  <option timestep="0.002" integrator="implicitfast" cone="{CONES[int(o["cone"])]}"
     solver="Newton" jacobian="auto" iterations="10" ls_iterations="20"
-    impratio="1" tolerance="1e-8" gravity="{' '.join(f'{g:g}' for g in o['gravity'])}"/>
+    impratio="1" tolerance="1e-8" gravity="{" ".join(f"{g:g}" for g in o["gravity"])}"/>
 </mujoco>
 """,
         encoding="utf-8",
