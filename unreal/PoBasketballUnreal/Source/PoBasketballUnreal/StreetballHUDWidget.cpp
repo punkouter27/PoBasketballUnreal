@@ -219,12 +219,12 @@ TSharedRef<SWidget> UStreetballHUDWidget::RebuildWidget()
 		UCanvasPanelSlot* RightSlot = Canvas->AddChildToCanvas(PolicyFpsText);
 		RightSlot->SetAnchors(FAnchors(1.f, 0.f));
 		RightSlot->SetAlignment(FVector2D(1.f, 0.f));
-		RightSlot->SetPosition(FVector2D(-StreetballUiTheme::SafeAreaMargin - 48.f, StreetballUiTheme::SafeAreaMargin + 6.f));
+		RightSlot->SetPosition(FVector2D(-StreetballUiTheme::SafeAreaMargin - 92.f, StreetballUiTheme::SafeAreaMargin + 6.f));
 		RightSlot->SetAutoSize(true);
 
 		SettingsButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("SettingsGearButton"));
 		UTextBlock* GearLabel = MakeStyledText(TEXT("SettingsGearLabel"), StreetballUiTheme::FontM, FLinearColor::White);
-		GearLabel->SetText(FText::FromString(TEXT("⚙")));
+		GearLabel->SetText(FText::FromString(TEXT("MENU")));
 		SettingsButton->AddChild(GearLabel);
 		SettingsButton->OnClicked.AddDynamic(this, &UStreetballHUDWidget::OnSettingsToggleClicked);
 		UCanvasPanelSlot* GearSlot = Canvas->AddChildToCanvas(SettingsButton);
