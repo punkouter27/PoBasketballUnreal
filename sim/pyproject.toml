@@ -3,8 +3,8 @@ name = "streetball"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "mujoco==4.1.0",
-    "mujoco-warp==4.1.0",
+    "mujoco==4.2.0",
+    "mujoco-warp==4.2.0",
     "numpy>=2.5.4",
     "onnx>=1.23.2",
     "onnxruntime>=1.31.1",

@@ -34,7 +34,7 @@ jobs:
 
       # mujoco pinned to sim/uv.lock (4.1.0); the CPU tests and the web build need nothing else.
       - name: Install Python tools
-        run: python -m pip install "mujoco==4.1.0" numpy pytest "ruff==0.17.6"
+        run: python -m pip install "mujoco==4.2.0" numpy pytest "ruff==0.17.6"
 
       - name: Lint
         run: ruff check .
