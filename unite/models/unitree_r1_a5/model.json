@@ -1,0 +1,283 @@
+{
+  "creature": "unitree_r1_a5",
+  "model_version": 2,
+  "skin_detail_level": 1,
+  "model_sha256": "60e898c8526850245ef616fbda9dca3eaefd62892d7fcd01beaa6d6b64306fb0",
+  "interface_sha256_16": "bc754c0dd849d42e",
+  "morphology_sha256_16": "e3390c0543a0f42b",
+  "physics_sha256_16": "04910ad7bdb703e5",
+  "files": [
+    {
+      "path": "contract.json",
+      "sha256": "09f64ea550a9acbae4a9c90666b0bf5bf4a0b83cab78ad5b0ffa9ea23ad64915",
+      "bytes": 56699
+    },
+    {
+      "path": "creature.xml",
+      "sha256": "139957c03c3e5a7676bc942f13ddf400ca48c78443e985ad6c302cec891ba6d1",
+      "bytes": 31072
+    },
+    {
+      "path": "golden_role_obs.npz",
+      "sha256": "a2db2e43bd382275c2c3342d124d788c026af0b3b5167d3c94a785afcc2f1741",
+      "bytes": 137062
+    },
+    {
+      "path": "hardware.json",
+      "sha256": "78f04033fb4467c922d296bedfeec309b71e85bc848776563ba412dd38794bd3",
+      "bytes": 8280
+    },
+    {
+      "path": "meshes/head_pitch_link.STL",
+      "sha256": "4033f7accde03fd5324087e050b23f02b7c647b8414ab086b19a455693c1770e",
+      "bytes": 279084
+    },
+    {
+      "path": "meshes/head_yaw_link.STL",
+      "sha256": "341ab55edaeed53beff7571cb7fee83ebba43faad06b7f0690270f6668a8b956",
+      "bytes": 3448534
+    },
+    {
+      "path": "meshes/imu_in_pelvis_link.STL",
+      "sha256": "18991a1994c1b024593434c025423a70f445ceb42474686a010ce02171eeb91b",
+      "bytes": 105484
+    },
+    {
+      "path": "meshes/left_ankle_constraint_A_link.STL",
+      "sha256": "1ed55730009b9ace5df8eb6a1bf07006617eb8d201851b6fa7ae050059b902e2",
+      "bytes": 110984
+    },
+    {
+      "path": "meshes/left_ankle_constraint_B_link.STL",
+      "sha256": "e5771eb563d0534494ef087f3cd114d155710d8770c6434962975acbf14e3f84",
+      "bytes": 110984
+    },
+    {
+      "path": "meshes/left_ankle_pitch_link.STL",
+      "sha256": "221ef28b0b402d054f9649a1f382aeadc75e831b5e6b4623a89376b5a97e8107",
+      "bytes": 30084
+    },
+    {
+      "path": "meshes/left_ankle_roll_link.STL",
+      "sha256": "907b910d2a43befe0cfe9990bd457e1f7759c121210aa60cc8ed2a373900dcb5",
+      "bytes": 876084
+    },
+    {
+      "path": "meshes/left_elbow_link.STL",
+      "sha256": "b0b5c5a6cd29ab50b43e019acf253ca85ede50ed432524fae6b1dc8cecaed0da",
+      "bytes": 373384
+    },
+    {
+      "path": "meshes/left_hip_pitch_link.STL",
+      "sha256": "aca407817f49c1d164c85e025bd1e02f607ba9a3a5834ce6b6473b65e37c189b",
+      "bytes": 538084
+    },
+    {
+      "path": "meshes/left_hip_roll_link.STL",
+      "sha256": "c0c625fc25d02b2f49f29a519e07c0c48ca6f9060a301b2147b78cb072bfda08",
+      "bytes": 496584
+    },
+    {
+      "path": "meshes/left_hip_yaw_link.STL",
+      "sha256": "d6970cba1e65ede3e2ae3998b699c740486c2854bf07d352b5ab1c6e808f8779",
+      "bytes": 873084
+    },
+    {
+      "path": "meshes/left_knee_link.STL",
+      "sha256": "b8eea93f92b8a12b7f09568ff06bbb7b4cf6ab8910486b3a136ac47cdb478772",
+      "bytes": 898684
+    },
+    {
+      "path": "meshes/left_shoulder_pitch_link.STL",
+      "sha256": "858948df8d89f36ef3786489e661aaa549e7a3cc510621ed03dafdbae5ee27ca",
+      "bytes": 420084
+    },
+    {
+      "path": "meshes/left_shoulder_roll_link.STL",
+      "sha256": "58e4e257b0706bda3f2e01825bef5c8b01b952d378475b021de146d9ff998d03",
+      "bytes": 542884
+    },
+    {
+      "path": "meshes/left_shoulder_yaw_link.STL",
+      "sha256": "30d6374e86a6edc392300c0e2ba932b306b34080d0fae47a24bb6cf8cc78d70d",
+      "bytes": 649584
+    },
+    {
+      "path": "meshes/left_wrist_roll_link.STL",
+      "sha256": "e07a222c29e8ac6b444998f8e60e715f706f187ffbc4e72e4053b71e7e628057",
+      "bytes": 880984
+    },
+    {
+      "path": "meshes/pelvis_link.STL",
+      "sha256": "c20eb309093e04b9d791af29f94f053c1244540faf80c42543ce8d6b3cfe5ce4",
+      "bytes": 1911634
+    },
+    {
+      "path": "meshes/right_ankle_constraint_A_link.STL",
+      "sha256": "4c17a00c09cc8d230bc1914b10a0d824fedc3fa29b21131943cf377cad31d7b4",
+      "bytes": 110984
+    },
+    {
+      "path": "meshes/right_ankle_constraint_B_link.STL",
+      "sha256": "1fea9992e5255199d03bfbc94d553f8a4b48b2bb4a880ba9d9301f48e17d96c4",
+      "bytes": 110984
+    },
+    {
+      "path": "meshes/right_ankle_pitch_link.STL",
+      "sha256": "7cb97269897f1a49f039b0571acc4f9dec045a7fc327cb123aa886a84e87e7ef",
+      "bytes": 30084
+    },
+    {
+      "path": "meshes/right_ankle_roll_link.STL",
+      "sha256": "6e5838218616c0a3861bdf21c84cc51d9e3c92d368fdb40f0f57e2e9e8f21b52",
+      "bytes": 874584
+    },
+    {
+      "path": "meshes/right_elbow_link.STL",
+      "sha256": "87b6c05b09814dd6394e6505eb12d5e204c70e445f9566856f8fbf42859b4f8d",
+      "bytes": 360884
+    },
+    {
+      "path": "meshes/right_hip_pitch_link.STL",
+      "sha256": "3183192f20513bb8855cf21008739951427b009c415dbc56499c95b540c302ea",
+      "bytes": 539584
+    },
+    {
+      "path": "meshes/right_hip_roll_link.STL",
+      "sha256": "a74ec2de69e7b6d1299c925ba3b7e8580e8e9784f5939612a3c28d1595220044",
+      "bytes": 498884
+    },
+    {
+      "path": "meshes/right_hip_yaw_link.STL",
+      "sha256": "80b614c49b68bf6bd331fcb897cc58323896d18d7f8a4f064a69b4b882a67ffc",
+      "bytes": 864384
+    },
+    {
+      "path": "meshes/right_knee_link.STL",
+      "sha256": "a22b4a2cf9f3a0003a7eab579fbdf5505c3576978074582ce9b7eea5c56529f9",
+      "bytes": 899984
+    },
+    {
+      "path": "meshes/right_shoulder_pitch_link.STL",
+      "sha256": "a9a17c0fac0c99c47a3393d4bead4ae09c00770155a572b5faa60cb74ed7f145",
+      "bytes": 419584
+    },
+    {
+      "path": "meshes/right_shoulder_roll_link.STL",
+      "sha256": "97e41a1b567ffda5019cdefe9bfe6b0c637b589d07ccaaece5aa4e6ed2b31d15",
+      "bytes": 535034
+    },
+    {
+      "path": "meshes/right_shoulder_yaw_link.STL",
+      "sha256": "23d2ce5f3dc432ec5bda3916a88b07251c41c8cfa0dce6f6f94ffb9394c57a49",
+      "bytes": 647784
+    },
+    {
+      "path": "meshes/right_wrist_roll_link.STL",
+      "sha256": "1e2a25fb75935db59d841f23b5a90b7a0970fbb8d5ce282690d9a3bdda430a68",
+      "bytes": 881784
+    },
+    {
+      "path": "meshes/waist_roll_link.STL",
+      "sha256": "543684fffebaa20a7869bec461d463ef158915c5bcd224dee1de6e4ff88ba860",
+      "bytes": 366584
+    },
+    {
+      "path": "meshes/waist_yaw_link.STL",
+      "sha256": "3210395e719087b8628aacbf839a80ab68b21884786aa1b21e2f0ebe85cff8d4",
+      "bytes": 2082884
+    },
+    {
+      "path": "role_map.json",
+      "sha256": "607ea7ae1a04dbc8d8082fe49e02c08602ab507c4ce3cffc6a801b2998a4f1c0",
+      "bytes": 1302
+    },
+    {
+      "path": "scene.xml",
+      "sha256": "8527e4f6daa5b427c3620cd47a53856d92014331be8903fef7bca5306757b391",
+      "bytes": 1365
+    },
+    {
+      "path": "skin.glb",
+      "sha256": "7246a70b047853e6c58f39599118bc479fd6dc0746df5a2bfb2064b5f0ae6863",
+      "bytes": 4459820
+    }
+  ],
+  "skin": {
+    "file": "skin.glb",
+    "sha256": "7246a70b047853e6c58f39599118bc479fd6dc0746df5a2bfb2064b5f0ae6863",
+    "detail_level": 1,
+    "generator": "",
+    "morphology_sha256": "e3390c0543a0f42b7e24a4bf1b6872014af8f0c7b6b749955bb2bd85a7c00bde",
+    "root_node": "unite_root",
+    "root_bone": "pelvis",
+    "bone_count": 27,
+    "bones": [
+      "pelvis",
+      "left_hip_pitch_link",
+      "left_hip_roll_link",
+      "left_hip_yaw_link",
+      "left_knee_link",
+      "left_ankle_pitch_link",
+      "left_ankle_roll_link",
+      "right_hip_pitch_link",
+      "right_hip_roll_link",
+      "right_hip_yaw_link",
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "right_ankle_roll_link",
+      "waist_roll_link",
+      "torso_link",
+      "left_shoulder_pitch_link",
+      "left_shoulder_roll_link",
+      "left_shoulder_yaw_link",
+      "left_elbow_link",
+      "left_wrist_roll_link",
+      "right_shoulder_pitch_link",
+      "right_shoulder_roll_link",
+      "right_shoulder_yaw_link",
+      "right_elbow_link",
+      "right_wrist_roll_link",
+      "head_pitch_link",
+      "head_yaw_link"
+    ],
+    "bone_parents": {
+      "pelvis": null,
+      "left_hip_pitch_link": "pelvis",
+      "left_hip_roll_link": "left_hip_pitch_link",
+      "left_hip_yaw_link": "left_hip_roll_link",
+      "left_knee_link": "left_hip_yaw_link",
+      "left_ankle_pitch_link": "left_knee_link",
+      "left_ankle_roll_link": "left_ankle_pitch_link",
+      "right_hip_pitch_link": "pelvis",
+      "right_hip_roll_link": "right_hip_pitch_link",
+      "right_hip_yaw_link": "right_hip_roll_link",
+      "right_knee_link": "right_hip_yaw_link",
+      "right_ankle_pitch_link": "right_knee_link",
+      "right_ankle_roll_link": "right_ankle_pitch_link",
+      "waist_roll_link": "pelvis",
+      "torso_link": "waist_roll_link",
+      "left_shoulder_pitch_link": "torso_link",
+      "left_shoulder_roll_link": "left_shoulder_pitch_link",
+      "left_shoulder_yaw_link": "left_shoulder_roll_link",
+      "left_elbow_link": "left_shoulder_yaw_link",
+      "left_wrist_roll_link": "left_elbow_link",
+      "right_shoulder_pitch_link": "torso_link",
+      "right_shoulder_roll_link": "right_shoulder_pitch_link",
+      "right_shoulder_yaw_link": "right_shoulder_roll_link",
+      "right_elbow_link": "right_shoulder_yaw_link",
+      "right_wrist_roll_link": "right_elbow_link",
+      "head_pitch_link": "torso_link",
+      "head_yaw_link": "head_pitch_link"
+    },
+    "bind_pose": "contract.action.default",
+    "gltf_up_axis": "+Y",
+    "mujoco_up_axis": "+Z",
+    "mujoco_to_ue": {
+      "scale": 100.0,
+      "negate_y": true,
+      "quat_order": "(w, -x, y, -z)",
+      "physics_asset_mode": "query_only_kinematic"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "policy_name": "policy",
+  "creature": "unitree_r1_a5",
+  "n_obs": 131,
+  "n_action": 28,
+  "opset": 17,
+  "input": "obs[1, 131]",
+  "output": "actions[1, 28]",
+  "interface_sha256": "bc754c0dd849d42ed1d5e71be2109c88e52c5044886a7a2b311e17a8d71a0b0d",
+  "interface_sha256_16": "bc754c0dd849d42e",
+  "morphology_sha256": "e3390c0543a0f42b7e24a4bf1b6872014af8f0c7b6b749955bb2bd85a7c00bde",
+  "physics_sha256": "04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e",
+  "policy_sha256": "24b6d7acc3fa77a1a0684c220fb3b6311b101ee7dce4136ccf500b8380e30975",
+  "mujoco": "4.1.0",
+  "contract_version": 4,
+  "unite_version": "v4.0",
+  "contract_path": "PoPunkouterSoftware/unite/creatures/unitree_r1_a5/contract.json",
+  "status": "conforming",
+  "training_card": "policy.training.json",
+  "training_card_sha256": "90921aaba29aa6e176e96cacc9ca55f8f3aa5fa4c35a41bf0b142cff4dac56fd",
+  "envelope_version": 5,
+  "envelope_sha256_16": "78afbffcb05fb5b6",
+  "tier": "release",
+  "skill": "hold_centre",
+  "scope": "portable",
+  "ready": true,
+  "not_ready_reasons": [],
+  "portable": true,
+  "robot_ready": false,
+  "not_robot_ready_reasons": [
+    "tier 'release' is not 'robot'; a physical robot needs tier robot (R43)"
+  ]
+}

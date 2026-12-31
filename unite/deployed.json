@@ -13,10 +13,33 @@
       "deployed_at": "2026-12-23T01:03:53Z",
       "source_commit": "43e58bb5654b6522be45d0b05ffc7e8bb412f959",
       "source_dirty": true
+    },
+    "unitree_r1_a5": {
+      "model_version": 2,
+      "skin_detail_level": 1,
+      "model_sha256": "60e898c8526850245ef616fbda9dca3eaefd62892d7fcd01beaa6d6b64306fb0",
+      "interface_sha256_16": "bc754c0dd849d42e",
+      "morphology_sha256_16": "e3390c0543a0f42b",
+      "physics_sha256_16": "04910ad7bdb703e5",
+      "files": 39,
+      "brains": [
+        "r1_stand_v5_portable",
+        "r1_walk_v12_portable",
+        "unitree_r1_a5_hold_centre_v1"
+      ],
+      "brain_versions": {
+        "r1_stand_v5_portable": 5,
+        "r1_walk_v12_portable": 12,
+        "unitree_r1_a5_hold_centre_v1": 1
+      },
+      "deployed_at": "2026-12-31T03:57:28Z",
+      "source_commit": "",
+      "source_dirty": false,
+      "skin_bones": 27
     }
   },
   "data": {
     "training-envelope.json": "97c133c07b5ecb28d77882a820d7ee260a35882b1c8ec503a724b45bc3e4c81e",
-    "postures.json": "4b2f9d4f76738d995a7ca57ab8af61b3fbb6a5ad3ae3f165374edf55ddfb4527"
+    "postures.json": "4c6acce5b63e7c34b3e8236d723fac0bda503252e5d4b1df6e711b49ea8f9d00"
   }
 }
