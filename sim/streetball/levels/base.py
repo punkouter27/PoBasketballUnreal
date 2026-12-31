@@ -210,6 +210,20 @@ class Level:
     def p_pose(self) -> torch.Tensor:
         return ((self.env.joint_pos() - self.env.nominal) ** 2).mean(dim=1)
 
+    def compose_rewards(self, specs: dict[str, tuple[float, torch.Tensor]]) -> torch.Tensor:
+        """Declarative Warp-safe reward composition (zero CPU syncs, NaN/Inf-clamped per term)."""
+        total = torch.zeros(self.N, device=self.dev)
+        logged: dict[str, torch.Tensor] = {}
+        for name, (weight, raw) in specs.items():
+            if weight == 0.0:
+                continue
+            val = torch.nan_to_num(raw.to(device=self.dev, dtype=total.dtype), nan=0.0, posinf=0.0, neginf=0.0)
+            term = val * float(weight)
+            logged[name] = term
+            total = total + term
+        self.composed_terms = logged
+        return total
+
     def track_action(self) -> None:
         """Call at the end of reward() so p_action_rate / p_action_jerk see previous actions."""
         self._prev2_action = self._last_action.clone()
