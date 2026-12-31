@@ -66,6 +66,27 @@
       "status": "release",
       "active": true,
       "source": "shared brain store (R44), fetched via PoPunkouterSoftware/unite/tools/brains.py fetch go2_walk_v1"
+    },
+    {
+      "name": "unitree_r1_a5_hold_centre_v1",
+      "path": "unite/brains/unitree_r1_a5_hold_centre_v1/policy.onnx",
+      "app": "UNITE",
+      "creature": "unitree_r1_a5",
+      "skill": "hold_centre",
+      "tier": "release",
+      "scope": "portable",
+      "portable": true,
+      "robot_ready": false,
+      "contract_version": 4,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "bc754c0dd849d42e",
+      "morphology_sha256_16": "e3390c0543a0f42b",
+      "physics_sha256_16": "04910ad7bdb703e5",
+      "policy_sha256": "24b6d7acc3fa77a1a0684c220fb3b6311b101ee7dce4136ccf500b8380e30975",
+      "status": "release",
+      "active": true,
+      "source": "shared brain store (R44), fetched via PoPunkouterSoftware/unite/tools/brains.py fetch unitree_r1_a5_hold_centre_v1"
     }
   ]
 }
